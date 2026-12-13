@@ -20,8 +20,14 @@
 		{ id: "overview", label: m.header_nav_home, href: resolve("/#overview") },
 		{ id: "showcase", label: m.header_nav_features, href: resolve("/#showcase") },
 		{ id: "video", label: m.header_nav_video, href: resolve("/#video") },
+		{ id: "pricing", label: m.header_nav_pricing, href: resolve("/pricing") },
 		{ id: "contact", label: m.header_nav_contact, href: resolve("/#contact") },
 	];
+
+	function ariaCurrent(id: string) {
+		if (id === "pricing") return page.route.id === "/pricing" ? "page" : undefined;
+		return page.route.id === "/" && current === id ? "location" : undefined;
+	}
 
 	$effect(() => {
 		const home = page.route.id === "/";
@@ -69,10 +75,10 @@
 			aria-label={m.brand_name()}
 			class="absolute left-1/2 hidden -translate-x-1/2 items-center gap-9 lg:flex"
 		>
-			{#each navItems.slice(0, 3) as item (item.id)}
+			{#each navItems.slice(0, -1) as item (item.id)}
 				<a
 					href={item.href}
-					aria-current={current === item.id ? "location" : undefined}
+					aria-current={ariaCurrent(item.id)}
 					class="relative rounded-md py-2 text-base font-medium text-sand-800 focus-ring after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:rounded-full hover:text-coral-600 aria-[current]:text-coral-600 aria-[current]:after:bg-coral-500"
 				>
 					{item.label()}
@@ -110,7 +116,8 @@
 				<a
 					href={item.href}
 					onclick={closeMenu}
-					class="rounded-xl px-4 py-3 font-medium text-sand-800 focus-ring hover:bg-peach-100 hover:text-coral-700"
+					aria-current={ariaCurrent(item.id)}
+					class="rounded-xl px-4 py-3 font-medium text-sand-800 focus-ring hover:bg-peach-100 hover:text-coral-700 aria-[current]:text-coral-700"
 				>
 					{item.label()}
 				</a>

@@ -2,7 +2,7 @@ import { SITE_ORIGIN } from "$lib/seo";
 import type { RequestHandler } from "./$types";
 
 export const GET: RequestHandler = async ({ fetch }) => {
-	const urls = [`<url><loc>${SITE_ORIGIN}/</loc></url>`];
+	const urls = ["/", "/pricing"].map((path) => `<url><loc>${SITE_ORIGIN}${path}</loc></url>`);
 
 	let complete = false;
 	try {
