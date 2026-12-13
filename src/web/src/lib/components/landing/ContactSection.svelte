@@ -2,6 +2,8 @@
 	import type { ActionData } from "../../../routes/$types";
 	import { enhance } from "$app/forms";
 	import { resolve } from "$app/paths";
+	import Send from "lucide-svelte/icons/send";
+	import Mail from "lucide-svelte/icons/mail";
 	import { m } from "$lib/paraglide/messages";
 	import Button from "$lib/components/ui/Button.svelte";
 	import Card from "$lib/components/ui/Card.svelte";
@@ -36,18 +38,36 @@
 
 <section
 	id="contact"
-	class="scroll-mt-16 bg-peach-50 px-4 py-16 sm:px-6 sm:py-24"
+	class="scroll-mt-20 bg-white px-5 py-16 sm:px-8 sm:py-24"
 	aria-labelledby="contact-title"
 >
-	<div class="mx-auto max-w-2xl">
-		<div class="text-center">
-			<h2 id="contact-title" class="text-3xl font-bold tracking-tight text-sand-950 sm:text-4xl">
+	<div class="mx-auto grid max-w-5xl items-center gap-8 lg:grid-cols-[4fr_5fr] lg:gap-16">
+		<div class="mx-auto max-w-xl text-center lg:text-left">
+			<h2
+				id="contact-title"
+				class="text-3xl font-bold tracking-tight text-balance text-sand-950 sm:text-5xl"
+			>
 				{m.contact_title()}
 			</h2>
-			<p class="mt-4 text-lg text-sand-700">{m.contact_subtitle()}</p>
+			<p class="mt-4 text-lg leading-relaxed text-pretty text-sand-700">{m.contact_subtitle()}</p>
+			<a
+				href="mailto:{m.legal_email()}"
+				class="mt-4 inline-flex items-center gap-2 rounded text-base font-semibold text-coral-700 underline-offset-4 focus-ring hover:underline"
+			>
+				<Mail class="size-5" aria-hidden="true" />
+				{m.legal_email()}
+			</a>
+			<img
+				src="/showcase/happy.webp"
+				alt=""
+				width="696"
+				height="580"
+				loading="lazy"
+				class="mt-7 hidden aspect-[5/3] w-full rounded-3xl object-cover lg:block"
+			/>
 		</div>
 
-		<Card class="mt-10" padding="lg">
+		<Card class="mx-auto w-full max-w-xl max-sm:p-5" padding="lg">
 			{#if showSuccess}
 				<FormStatus type="success">{m.contact_success()}</FormStatus>
 			{:else}
@@ -90,6 +110,7 @@
 						id="contact-message"
 						name="message"
 						label={m.contact_message()}
+						placeholder={m.contact_placeholder()}
 						required
 						value={form?.contactValues?.message ?? ""}
 					/>
@@ -124,6 +145,7 @@
 						class="disabled:cursor-not-allowed disabled:opacity-60"
 					>
 						{m.contact_submit()}
+						{#snippet iconRight()}<Send class="size-4.5" />{/snippet}
 					</Button>
 				</form>
 			{/if}

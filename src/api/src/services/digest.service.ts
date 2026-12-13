@@ -8,12 +8,12 @@ import { createUserRepo } from "../repositories/user.repo";
 
 const UNANSWERED_MS = 48 * 60 * 60 * 1000;
 
-export async function sendDailyDigests(env: Env): Promise<void> {
+export async function sendWeeklyDigests(env: Env, now: Date): Promise<void> {
   const shelters = createShelterRepo(env);
   const threads = createThreadRepo(env);
   const animals = createAnimalRepo(env);
   const users = createUserRepo(env);
-  const since = new Date(Date.now() - UNANSWERED_MS);
+  const since = new Date(now.getTime() - UNANSWERED_MS);
   const targets = await shelters.listDigestTargets();
 
   for (const shelter of targets) {
@@ -32,7 +32,7 @@ export async function sendDailyDigests(env: Env): Promise<void> {
       items.push({
         animalName: animal?.name ?? "–",
         adopterName: adopter?.displayName || adopter?.name || "–",
-        hours: Math.floor((Date.now() - row.lastMessageAt.getTime()) / 3_600_000),
+        hours: Math.floor((now.getTime() - row.lastMessageAt.getTime()) / 3_600_000),
         threadId: row.id,
       });
     }

@@ -29,15 +29,17 @@
 	];
 </script>
 
-<!-- Bottom padding keeps the last lines clear of the floating review/support buttons
-     (not needed from 2xl, where the content column ends before them). -->
-<footer class="border-t border-sand-200 bg-sand-50 px-4 pt-10 pb-32 sm:px-6 sm:pb-40 2xl:pb-10">
+<footer class="border-t border-sand-200 bg-peach-50 px-5 py-10 sm:px-8">
 	<div
 		class="mx-auto flex max-w-6xl flex-col items-center gap-6 text-center sm:flex-row sm:justify-between sm:text-left"
 	>
 		<div class="flex flex-col items-center gap-3 sm:items-start">
-			<a href={resolve("/")} class="rounded-full focus-ring" aria-label={m.brand_name()}>
+			<a
+				href={resolve("/")}
+				class="flex items-center gap-2 rounded-full text-xl font-extrabold tracking-tight text-sand-950 focus-ring"
+			>
 				<Logo />
+				{m.brand_name()}
 			</a>
 			<p class="max-w-md text-sm text-sand-700">{m.footer_tagline()}</p>
 		</div>

@@ -128,6 +128,14 @@ const handleParaglide: Handle = ({ event, resolve }) =>
 const handleSession: Handle = async ({ event, resolve }) => {
 	event.locals.user = null;
 
+	if (
+		event.route.id === "/login" ||
+		event.route.id === "/register" ||
+		event.route.id === "/invite"
+	) {
+		redirect(303, "/");
+	}
+
 	// Proxy hops do not read locals.user; the API re-checks the cookie.
 	// This early return also keeps the /api/sessions/me call below from recursing.
 	const path = event.url.pathname;

@@ -137,7 +137,6 @@
 	/** In-app full page: photos left, info right on large screens. */
 	const wide = $derived(!compact && !preview && !publicView);
 	const traits = $derived(animal.traits.filter(Boolean));
-	const loginNext = $derived(`/login?next=${encodeURIComponent(`/app/animals/${animal.id}`)}`);
 	const origin = $derived(page.url.searchParams.get("from"));
 	const backHref = $derived(publicView ? resolve("/") : resolve(backPath(origin)));
 
@@ -355,7 +354,7 @@
 
 	{#if publicView}
 		<div class="mt-6">
-			<Button href={loginNext} fullWidth>{m.app_public_login()}</Button>
+			<Button href={resolve("/#showcase")} fullWidth>{m.header_nav_features()}</Button>
 		</div>
 	{:else}
 		<footer

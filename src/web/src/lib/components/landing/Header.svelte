@@ -1,8 +1,10 @@
 <script lang="ts">
+	import Mail from "lucide-svelte/icons/mail";
 	import Menu from "lucide-svelte/icons/menu";
 	import X from "lucide-svelte/icons/x";
 	import { resolve } from "$app/paths";
 	import { page } from "$app/state";
+	import { dismissable } from "$lib/dialog";
 	import { m } from "$lib/paraglide/messages";
 	import Logo from "$lib/components/ui/Logo.svelte";
 	import Button from "$lib/components/ui/Button.svelte";
@@ -10,31 +12,28 @@
 	import LocaleSwitcher from "$lib/components/ui/LocaleSwitcher.svelte";
 
 	let { user }: { user: App.Locals["user"] } = $props();
-
 	let menuOpen = $state(false);
-	/** Home: hidden until first scroll, then stays. Other routes: always on. */
-	let homeRevealed = $state(false);
-
-	const isHome = $derived(page.route.id === "/");
-	const isApp = $derived(page.url.pathname.startsWith("/app"));
-	const pinned = $derived(!isHome || homeRevealed);
-
-	$effect(() => {
-		if (!isHome) return;
-		homeRevealed = window.scrollY > 24;
-		function onScroll() {
-			if (window.scrollY > 24) homeRevealed = true;
-		}
-		window.addEventListener("scroll", onScroll, { passive: true });
-		return () => window.removeEventListener("scroll", onScroll);
-	});
+	let current = $state("overview");
+	let scrolled = $state(false);
 
 	const navItems = [
-		{ label: () => m.header_nav_animals(), href: resolve("/#showcase") },
-		{ label: () => m.header_nav_partners(), href: resolve("/#partners") },
-		{ label: () => m.header_nav_reviews(), href: resolve("/#reviews") },
-		{ label: () => m.header_nav_contact(), href: resolve("/#contact") },
+		{ id: "overview", label: m.header_nav_home, href: resolve("/#overview") },
+		{ id: "showcase", label: m.header_nav_features, href: resolve("/#showcase") },
+		{ id: "video", label: m.header_nav_video, href: resolve("/#video") },
+		{ id: "contact", label: m.header_nav_contact, href: resolve("/#contact") },
 	];
+
+	$effect(() => {
+		const home = page.route.id === "/";
+		const sections = home ? navItems.map(({ id }) => document.getElementById(id)) : [];
+		function update() {
+			scrolled = window.scrollY > 8;
+			current = sections.findLast((s) => s && s.getBoundingClientRect().top <= 130)?.id ?? "";
+		}
+		update();
+		window.addEventListener("scroll", update, { passive: true });
+		return () => window.removeEventListener("scroll", update);
+	});
 
 	function closeMenu() {
 		menuOpen = false;
@@ -49,66 +48,54 @@
 </a>
 
 <header
-	class="z-40 border-b border-sand-200 bg-white transition-transform duration-300 ease-out {pinned
-		? isHome
-			? 'fixed inset-x-0 top-0'
-			: 'sticky top-0'
-		: 'pointer-events-none fixed inset-x-0 top-0 -translate-y-full'}"
-	aria-hidden={!pinned}
-	inert={!pinned}
+	class="sticky top-0 z-40 bg-peach-50/95 backdrop-blur-md transition-shadow {scrolled
+		? 'shadow-sm'
+		: ''}"
+	use:dismissable={closeMenu}
 >
-	<div class="relative mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+	<div
+		class="relative mx-auto flex h-17 max-w-7xl items-center justify-between gap-3 px-5 sm:h-21 sm:px-8 lg:px-12"
+	>
 		<a
 			href={resolve("/")}
-			class="relative z-10 rounded-full focus-ring"
-			aria-label={m.brand_name()}
+			onclick={closeMenu}
+			class="flex items-center gap-2 rounded-full text-xl font-extrabold tracking-[-0.035em] text-sand-950 focus-ring sm:gap-2.5 sm:text-2xl"
 		>
-			<Logo class="size-11" />
+			<Logo class="size-9 sm:size-11" />
+			{m.brand_name()}
 		</a>
 
-		{#if !isApp}
-			<nav
-				aria-label={m.brand_name()}
-				class="absolute top-1/2 left-1/2 hidden -translate-x-1/2 -translate-y-1/2 items-center gap-1 md:flex"
-			>
-				{#each navItems as item (item.href)}
-					<a
-						href={item.href}
-						class="rounded-full px-3 py-2 text-sm font-medium text-sand-800 focus-ring hover:bg-peach-100 hover:text-coral-700"
-					>
-						{item.label()}
-					</a>
-				{/each}
-			</nav>
-		{/if}
+		<nav
+			aria-label={m.brand_name()}
+			class="absolute left-1/2 hidden -translate-x-1/2 items-center gap-9 lg:flex"
+		>
+			{#each navItems.slice(0, 3) as item (item.id)}
+				<a
+					href={item.href}
+					aria-current={current === item.id ? "location" : undefined}
+					class="relative rounded-md py-2 text-base font-medium text-sand-800 focus-ring after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:rounded-full hover:text-coral-600 aria-[current]:text-coral-600 aria-[current]:after:bg-coral-500"
+				>
+					{item.label()}
+				</a>
+			{/each}
+		</nav>
 
-		<div class="relative z-10 hidden items-center gap-2 md:flex">
-			<LocaleSwitcher class="mr-1" />
-
-			{#if user}
-				<AccountMenu {user} />
-			{:else}
-				<Button href={resolve("/login")} variant="ghost" size="sm">{m.header_login()}</Button>
-				<Button href={resolve("/register")} size="sm">{m.header_register()}</Button>
-			{/if}
-		</div>
-
-		<div class="flex items-center gap-1 md:hidden">
-			{#if user}
-				<AccountMenu {user} onNavigate={closeMenu} />
-			{/if}
+		<div class="flex items-center gap-2 sm:gap-5">
+			<div class="hidden sm:block"><LocaleSwitcher variant="compact" /></div>
+			<Button href={resolve("/#contact")} class="max-sm:hidden" onclick={closeMenu}>
+				{#snippet iconLeft()}<Mail class="size-4.5" />{/snippet}
+				{m.header_nav_contact()}
+			</Button>
+			{#if user}<AccountMenu {user} onNavigate={closeMenu} />{/if}
 			<button
 				type="button"
-				class="flex size-11 cursor-pointer items-center justify-center rounded-full text-sand-900 focus-ring hover:bg-peach-100"
+				class="grid size-11 cursor-pointer place-items-center rounded-full text-sand-900 focus-ring hover:bg-peach-100 lg:hidden"
 				aria-expanded={menuOpen}
 				aria-controls="mobile-menu"
 				aria-label={menuOpen ? m.header_menu_close() : m.header_menu_open()}
 				onclick={() => (menuOpen = !menuOpen)}
 			>
-				{#if menuOpen}<X class="size-6" aria-hidden="true" />{:else}<Menu
-						class="size-6"
-						aria-hidden="true"
-					/>{/if}
+				{#if menuOpen}<X aria-hidden="true" />{:else}<Menu aria-hidden="true" />{/if}
 			</button>
 		</div>
 	</div>
@@ -117,39 +104,18 @@
 		<nav
 			id="mobile-menu"
 			aria-label={m.brand_name()}
-			class="border-t border-sand-200 bg-white md:hidden"
+			class="absolute inset-x-0 top-full flex flex-col gap-1 border-t border-peach-100 bg-peach-50 p-4 shadow-md lg:hidden"
 		>
-			<div class="flex flex-col gap-1 px-4 py-4">
-				{#if !isApp}
-					{#each navItems as item (item.href)}
-						<a
-							href={item.href}
-							onclick={closeMenu}
-							class="rounded-xl px-4 py-3 text-base font-medium text-sand-800 focus-ring hover:bg-peach-100"
-						>
-							{item.label()}
-						</a>
-					{/each}
-					<hr class="my-2 border-sand-200" />
-				{/if}
-				{#if !user}
-					<a
-						href={resolve("/login")}
-						onclick={closeMenu}
-						class="rounded-xl px-4 py-3 text-base font-medium text-sand-800 focus-ring hover:bg-peach-100"
-					>
-						{m.header_login()}
-					</a>
-					<a
-						href={resolve("/register")}
-						onclick={closeMenu}
-						class="rounded-xl bg-coral-600 px-4 py-3 text-center text-base font-semibold text-white focus-ring hover:bg-coral-700"
-					>
-						{m.header_register()}
-					</a>
-				{/if}
-				<LocaleSwitcher variant="inline" class="mt-2 px-4" />
-			</div>
+			{#each navItems as item (item.id)}
+				<a
+					href={item.href}
+					onclick={closeMenu}
+					class="rounded-xl px-4 py-3 font-medium text-sand-800 focus-ring hover:bg-peach-100 hover:text-coral-700"
+				>
+					{item.label()}
+				</a>
+			{/each}
+			<div class="mt-1 px-2 sm:hidden"><LocaleSwitcher variant="inline" /></div>
 		</nav>
 	{/if}
 </header>
