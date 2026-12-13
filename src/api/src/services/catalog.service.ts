@@ -1,6 +1,6 @@
 import { HTTPException } from "hono/http-exception";
 import { isUniqueConstraint } from "../lib/create-account";
-import type { Env } from "../config/env";
+import { getImageBucket, type Env } from "../config/env";
 import { berlinDay } from "../lib/day";
 import { haversineKm } from "../lib/distance";
 import { parseListQuery, listEnvelope, type ListEnvelope } from "../lib/pagination";
@@ -570,7 +570,7 @@ export function createCatalogService(env: Env) {
       const keys = row.animal.photos ?? [];
       const key = keys[index];
       if (!key) return null;
-      return env.adoptierlieber_images.get(key);
+      return getImageBucket(env).get(key);
     },
   };
 }

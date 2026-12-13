@@ -1,5 +1,5 @@
 import { HTTPException } from "hono/http-exception";
-import type { Env } from "../config/env";
+import { getImageBucket, type Env } from "../config/env";
 import { parseAvatarFile, type ParsedAvatar } from "./avatar";
 
 export const ANIMAL_PHOTO_MAX = 8;
@@ -34,16 +34,16 @@ export async function putAnimalPhoto(
   photo: ParsedAvatar,
 ): Promise<string> {
   const key = animalPhotoKey(animalId, slot);
-  await env.adoptierlieber_images.put(key, photo.bytes, {
+  await getImageBucket(env).put(key, photo.bytes, {
     httpMetadata: { contentType: photo.contentType },
   });
   return key;
 }
 
 export async function deleteAnimalPhoto(env: Env, animalId: string, slot: number): Promise<void> {
-  await env.adoptierlieber_images.delete(animalPhotoKey(animalId, slot));
+  await getImageBucket(env).delete(animalPhotoKey(animalId, slot));
 }
 
 export async function getAnimalPhotoObject(env: Env, animalId: string, slot: number) {
-  return env.adoptierlieber_images.get(animalPhotoKey(animalId, slot));
+  return getImageBucket(env).get(animalPhotoKey(animalId, slot));
 }

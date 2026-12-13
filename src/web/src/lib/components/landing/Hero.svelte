@@ -1,65 +1,154 @@
 <script lang="ts">
 	import ArrowRight from "lucide-svelte/icons/arrow-right";
-	import ChevronDown from "lucide-svelte/icons/chevron-down";
-	import { resolve } from "$app/paths";
+	import PawPrint from "lucide-svelte/icons/paw-print";
+	import Play from "lucide-svelte/icons/play";
 	import { m } from "$lib/paraglide/messages";
 	import Button from "$lib/components/ui/Button.svelte";
-	import Logo from "$lib/components/ui/Logo.svelte";
-	import AccountMenu from "$lib/components/ui/AccountMenu.svelte";
-	import LocaleSwitcher from "$lib/components/ui/LocaleSwitcher.svelte";
 
-	let { user }: { user: App.Locals["user"] } = $props();
+	let { onplay }: { onplay: () => void } = $props();
 </script>
 
 <section
-	class="sticky top-0 z-0 flex h-dvh min-h-dvh items-center justify-center overflow-hidden bg-gradient-to-br from-peach-100 via-peach-50 to-coral-100 px-4 pt-24 pb-16 sm:px-6"
+	id="overview"
 	aria-labelledby="hero-title"
+	class="scroll-mt-22 overflow-hidden bg-peach-50 pt-9 pb-14 text-center sm:pt-[clamp(2rem,5vh,4rem)] sm:pb-20"
 >
-	<div
-		class="absolute inset-x-0 top-0 z-10 flex items-center justify-between gap-3 px-4 py-3 sm:px-6"
-	>
-		<a href={resolve("/")} class="shrink-0 rounded-full focus-ring" aria-label={m.brand_name()}>
-			<Logo class="size-11" />
-		</a>
-		<div class="flex items-center gap-2">
-			<LocaleSwitcher />
-			{#if user}
-				<AccountMenu {user} />
-			{:else}
-				<Button href={resolve("/login")} variant="ghost" size="sm">{m.header_login()}</Button>
-				<!-- max-sm:hidden, because the Button's own inline-flex beats a plain `hidden` -->
-				<Button href={resolve("/register")} size="sm" class="max-sm:hidden"
-					>{m.header_register()}</Button
-				>
-			{/if}
+	<div class="relative z-10 mx-auto w-fit px-4">
+		<div
+			class="inline-flex animate-hero-in items-center gap-2 rounded-full bg-coral-100 px-4 py-2 text-sm font-semibold text-coral-700"
+		>
+			<PawPrint class="size-4 -rotate-12 fill-current" aria-hidden="true" />
+			{m.hero_free()}
 		</div>
-	</div>
-
-	<div class="relative mx-auto max-w-4xl text-center">
 		<h1
 			id="hero-title"
-			class="animate-hero-in text-5xl font-black tracking-tight text-balance text-sand-950 sm:text-7xl"
+			class="relative mx-auto mt-5 w-fit animate-hero-in text-[clamp(2.25rem,11.3vw,5.375rem)] leading-[1.025] font-[780] tracking-[-0.03em] text-sand-950"
 		>
-			{m.hero_title()}
+			{m.hero_title()}<br />
+			<span class="relative text-coral-600">
+				{m.hero_highlight()}
+				<svg
+					viewBox="0 0 84 78"
+					class="absolute top-[10%] -right-[0.93em] w-[0.76em] text-coral-400"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="5.5"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					aria-hidden="true"
+				>
+					<path d="M25 67C16 50 2 24 11 12C23-3 39 15 38 32C50 13 73 10 76 25C80 45 42 57 25 67Z" />
+				</svg>
+			</span>
+			<svg
+				class="absolute top-[8%] -left-[0.74em] w-[0.62em] text-peach-400"
+				viewBox="0 0 60 65"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="6"
+				stroke-linecap="round"
+				aria-hidden="true"
+			>
+				<path d="M48 22 38 4M32 35 6 22M30 50 9 56" />
+			</svg>
 		</h1>
 		<p
-			class="mx-auto mt-6 max-w-2xl animate-hero-in-delayed text-lg leading-relaxed text-pretty text-sand-800 sm:text-xl"
+			class="mx-auto mt-5 max-w-[38rem] animate-hero-in-delayed text-[1.0625rem] leading-normal text-balance text-sand-700 sm:text-xl"
 		>
 			{m.hero_subtitle()}
 		</p>
-		<div class="mt-10 flex animate-hero-in-late items-center justify-center">
-			<Button href={resolve(user ? "/app" : "/register")} size="lg" class="w-full sm:w-auto">
-				{m.hero_cta_adopter()}
-				{#snippet iconRight()}<ArrowRight class="size-5" />{/snippet}
+		<div class="mt-7 flex animate-hero-in-late flex-wrap justify-center gap-2 sm:mt-8 sm:gap-4">
+			<Button
+				href="#contact"
+				size="lg"
+				class="max-sm:h-12 max-sm:gap-1.5 max-sm:px-3 max-sm:text-sm"
+			>
+				{m.hero_cta_shelter()}
+				{#snippet iconRight()}<ArrowRight class="size-4 sm:size-5" />{/snippet}
+			</Button>
+			<Button
+				href="#video"
+				onclick={onplay}
+				variant="neutral"
+				size="lg"
+				class="max-sm:h-12 max-sm:gap-1.5 max-sm:px-3 max-sm:text-sm"
+			>
+				{#snippet iconLeft()}<Play class="size-4 fill-current sm:size-4.5" />{/snippet}
+				{m.hero_video()}
 			</Button>
 		</div>
 	</div>
-
-	<a
-		href="#showcase"
-		class="absolute inset-x-0 bottom-5 z-10 mx-auto flex w-fit flex-col items-center gap-1 rounded-full px-3 py-2 text-sm font-medium text-sand-700 focus-ring hover:text-coral-700"
-	>
-		{m.hero_scroll()}
-		<ChevronDown class="size-5 animate-hero-hint" aria-hidden="true" />
-	</a>
+	<div class="portraits" aria-hidden="true">
+		<div class="edge">
+			<img src="/showcase/shepherd.webp" alt="" />
+			<img src="/showcase/puppy.webp" alt="" />
+		</div>
+		<img class="side object-[35%_center]" src="/showcase/ginger.webp" alt="" />
+		<img class="middle" src="/showcase/beagle.webp" alt="" fetchpriority="high" />
+		<img class="side object-[30%_center]" src="/showcase/rabbit.webp" alt="" />
+		<div class="edge">
+			<img src="/showcase/tabby.webp" alt="" />
+			<img src="/showcase/beach.webp" alt="" />
+		</div>
+	</div>
 </section>
+
+<style>
+	.portraits {
+		--gap: clamp(0.6rem, 1.35vw, 1.5rem);
+		display: grid;
+		grid-template-columns: 1fr 1.25fr 1fr;
+		gap: var(--gap);
+		width: min(96%, 100rem);
+		margin: 2rem auto 0;
+	}
+
+	.portraits img {
+		width: 100%;
+		object-fit: cover;
+		border-radius: clamp(1rem, 2vw, 2rem);
+	}
+
+	.edge {
+		display: none;
+	}
+
+	.side {
+		aspect-ratio: 0.6;
+	}
+
+	.middle {
+		min-height: 0;
+		height: 100%;
+		aspect-ratio: 1;
+		align-self: end;
+		max-height: calc(100% - min(7vw, 3.25rem));
+	}
+
+	@media (min-width: 48rem) {
+		.portraits {
+			grid-template-columns: 1fr 1fr 1.12fr 1fr 1fr;
+		}
+
+		.edge {
+			display: grid;
+			gap: var(--gap);
+			grid-template-rows: minmax(0, 3fr) minmax(0, 2fr);
+			contain: size;
+			margin-top: clamp(-14rem, 20rem - 38vw, -1.5rem);
+		}
+
+		.edge img {
+			height: 100%;
+			min-height: 0;
+		}
+
+		.side {
+			aspect-ratio: 0.75;
+		}
+
+		.middle {
+			max-height: calc(100% - min(3.2vw, 3.5rem));
+		}
+	}
+</style>

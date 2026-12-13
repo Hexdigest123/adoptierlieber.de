@@ -18,6 +18,22 @@ import { passkeys } from "./api/passkeys";
 import { stats } from "./api/stats";
 
 const api = new Hono<AppEnv>();
+
+// The public showcase accepts enquiries instead of new accounts and sign-ins.
+api.on(
+  "POST",
+  [
+    "/users",
+    "/shelters",
+    "/users/auth",
+    "/auth/totp",
+    "/passkeys/assertions/options",
+    "/passkeys/assertions",
+    "/invites/acceptance",
+  ],
+  (c) => c.json({ error: "sign-in and registration disabled" }, 403),
+);
+
 api.route("/users", users);
 api.route("/sessions", sessions);
 api.route("/auth", auth);
