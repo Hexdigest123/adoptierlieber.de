@@ -1,4 +1,5 @@
 import { m } from "$lib/paraglide/messages";
+import { monthlyHostingPrice } from "$lib/pricing";
 
 /** Public origin used in canonical, Open Graph, and JSON-LD. */
 export const SITE_ORIGIN = "https://adoptierlieber.de";
@@ -40,7 +41,11 @@ function animalName(data: PageData): string | null {
 const pages: Record<string, PageMeta> = {
 	"/": {
 		title: () => m.meta_home_title(),
-		description: () => m.meta_home_description(),
+		description: () => m.meta_home_description({ price: monthlyHostingPrice() }),
+	},
+	"/pricing": {
+		title: () => m.meta_pricing_title(),
+		description: () => m.meta_pricing_description({ price: monthlyHostingPrice() }),
 	},
 	"/login": {
 		title: () => m.meta_login_title(),
@@ -173,10 +178,7 @@ export function seoForRoute(
 					(prefix) => routeId === prefix || routeId.startsWith(`${prefix}/`),
 				) ?? routeId)
 		: null;
-	const page = (pageKey && pages[pageKey]) || {
-		title: () => m.meta_home_title(),
-		description: () => m.meta_home_description(),
-	};
+	const page = (pageKey && pages[pageKey]) || pages["/"];
 	const noindex =
 		Boolean(pageKey && NOINDEX_ROUTES.has(pageKey)) ||
 		Boolean(
@@ -237,7 +239,7 @@ export function jsonLd(seo: Seo, locale: string): string {
 				"@id": `${SITE_ORIGIN}/#website`,
 				url: SITE_ORIGIN,
 				name: "Adoptier Lieber",
-				description: m.meta_home_description(),
+				description: pages["/"].description(),
 				inLanguage: ["de", "en"],
 				publisher: { "@id": `${SITE_ORIGIN}/#organization` },
 			},
