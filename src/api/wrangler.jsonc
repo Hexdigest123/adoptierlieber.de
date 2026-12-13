@@ -38,12 +38,6 @@
       "migrations_dir": "./drizzle",
     },
   ],
-  "r2_buckets": [
-    {
-      "bucket_name": "adoptierlieber-images",
-      "binding": "adoptierlieber_images",
-    },
-  ],
   "kv_namespaces": [
     {
       "binding": "RATE_LIMIT_KV",
@@ -71,12 +65,6 @@
           "database_name": "adoptierlieber-staging",
           "database_id": "813e5660-998e-49aa-9704-24f70b02f8d8",
           "migrations_dir": "./drizzle",
-        },
-      ],
-      "r2_buckets": [
-        {
-          "bucket_name": "adoptierlieber-images-staging",
-          "binding": "adoptierlieber_images",
         },
       ],
       "observability": {
