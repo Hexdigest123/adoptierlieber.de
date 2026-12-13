@@ -1,5 +1,5 @@
 import { HTTPException } from "hono/http-exception";
-import type { Env } from "../config/env";
+import { getImageBucket, type Env } from "../config/env";
 
 export const AVATAR_MAX_BYTES = 2 * 1024 * 1024;
 
@@ -69,14 +69,14 @@ export async function parseAvatarFile(file: File): Promise<ParsedAvatar> {
 
 export async function putAvatar(env: Env, userId: string, avatar: ParsedAvatar): Promise<string> {
   const key = avatarObjectKey(userId);
-  await env.adoptierlieber_images.put(key, avatar.bytes, {
+  await getImageBucket(env).put(key, avatar.bytes, {
     httpMetadata: { contentType: avatar.contentType },
   });
   return key;
 }
 
 export async function deleteAvatar(env: Env, userId: string): Promise<void> {
-  await env.adoptierlieber_images.delete(avatarObjectKey(userId));
+  await getImageBucket(env).delete(avatarObjectKey(userId));
 }
 
 export async function putShelterLogo(
@@ -85,22 +85,22 @@ export async function putShelterLogo(
   logo: ParsedAvatar,
 ): Promise<string> {
   const key = shelterLogoKey(shelterId);
-  await env.adoptierlieber_images.put(key, logo.bytes, {
+  await getImageBucket(env).put(key, logo.bytes, {
     httpMetadata: { contentType: logo.contentType },
   });
   return key;
 }
 
 export async function deleteShelterLogo(env: Env, shelterId: string): Promise<void> {
-  await env.adoptierlieber_images.delete(shelterLogoKey(shelterId));
+  await getImageBucket(env).delete(shelterLogoKey(shelterId));
 }
 
 export async function getShelterLogoObject(env: Env, shelterId: string) {
-  return env.adoptierlieber_images.get(shelterLogoKey(shelterId));
+  return getImageBucket(env).get(shelterLogoKey(shelterId));
 }
 
 export async function getAvatarObject(env: Env, userId: string) {
-  return env.adoptierlieber_images.get(avatarObjectKey(userId));
+  return getImageBucket(env).get(avatarObjectKey(userId));
 }
 
 /** Multipart if a file is present; otherwise JSON. */

@@ -1,5 +1,5 @@
 import { HTTPException } from "hono/http-exception";
-import type { Env } from "../config/env";
+import { getImageBucket, type Env } from "../config/env";
 import { banEmailHash, banEmailKey, banFingerprint } from "../lib/ban";
 import {
   assertRegistrationAllowed,
@@ -506,7 +506,7 @@ export function createAdminService(env: Env) {
       const keys = row.animal.photos ?? [];
       const key = keys[index];
       if (!key) return null;
-      return env.adoptierlieber_images.get(key);
+      return getImageBucket(env).get(key);
     },
 
     async listApplications(
