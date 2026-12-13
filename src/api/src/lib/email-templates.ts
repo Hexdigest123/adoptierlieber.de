@@ -1,3 +1,4 @@
+import type { DayRange } from "./day";
 import type { MailOptions } from "./mail";
 
 export const BRAND_NAME = "Adoptier Lieber";
@@ -727,8 +728,8 @@ export function unansweredDigestTemplate({ to, orgName, threads }: DigestNotifyI
     .join("\n");
   return {
     to,
-    subject: `Offene Anfragen: ${threads.length} bei ${orgName}`,
-    text: `Offene Anfragen bei ${orgName}:
+    subject: `Wochenübersicht: Offene Anfragen bei ${orgName} (${threads.length})`,
+    text: `Wochenübersicht: Offene Anfragen bei ${orgName}
 
 ${lines}
 
@@ -736,7 +737,7 @@ ${href}`,
     html: layout({
       preview: `${threads.length} unbeantwortete Anfragen.`,
       body: [
-        heading("Offene Anfragen"),
+        heading("Wochenübersicht: Offene Anfragen"),
         paragraph(
           `${orgName} hat ${threads.length} Anfrage${threads.length === 1 ? "" : "n"} länger als 48 Stunden unbeantwortet.`,
         ),
@@ -747,8 +748,8 @@ ${href}`,
   };
 }
 
-export type DailyStatsInput = EmailTemplateInput & {
-  day: string;
+export type WeeklyStatsInput = EmailTemplateInput & {
+  week: DayRange;
   visits: { total: number; bySection: { section: string; count: number }[] };
   logins: number;
   views: { total: number; top: { animalName: string; orgName: string; count: number }[] };
@@ -764,15 +765,15 @@ const VISIT_SECTION_LABELS: Record<string, string> = {
   other: "Sonstige",
 };
 
-export function dailyStatsTemplate({
+export function weeklyStatsTemplate({
   to,
-  day,
+  week,
   visits,
   logins,
   views,
   donations,
-}: DailyStatsInput): MailOptions {
-  const dayLabel = DAY_LABEL.format(new Date(`${day}T12:00:00Z`));
+}: WeeklyStatsInput): MailOptions {
+  const weekLabel = DAY_LABEL.formatRange(new Date(week.start), new Date(week.end));
   const sections = visits.bySection.map(({ section, count }): DetailRow => [
     VISIT_SECTION_LABELS[section] ?? singleLine(section),
     String(count),
@@ -785,19 +786,17 @@ export function dailyStatsTemplate({
     `${count}×`,
     singleLine(`${orgName} (${city})`),
   ]);
-  const subject = notifySubject(`Tägliche Statistik – ${day}`);
+  const title = `Wochenrückblick: ${weekLabel}`;
   const asLines = (rows: DetailRow[]) =>
     rows.map(([label, value]) => `• ${label} ${value}`).join("\n");
   return {
     to,
-    subject,
-    text: `Tägliche Statistik – ${day}
-
-Auswertung für ${dayLabel} (${day}, Europe/Berlin).
+    subject: notifySubject(title),
+    text: `${title} (Europe/Berlin)
 
 Seitenaufrufe: ${visits.total}
 Logins: ${logins}
-Angesehene Tiere: ${views.total}
+Tieraufrufe: ${views.total}
 Spenden-Klicks: ${donations.total}
 
 Seitenaufrufe nach Bereich:
@@ -809,14 +808,14 @@ ${topViews.length ? asLines(topViews) : "–"}
 Spenden-Klicks nach Tierheim:
 ${byShelter.length ? asLines(byShelter) : "–"}`,
     html: layout({
-      preview: `${day}: ${visits.total} Seitenaufrufe, ${logins} Logins, ${donations.total} Spenden-Klicks.`,
+      preview: `${weekLabel}: ${visits.total} Seitenaufrufe, ${logins} Logins, ${donations.total} Spenden-Klicks.`,
       body: [
-        heading("Tägliche Statistik"),
-        paragraph(`Auswertung für ${dayLabel} (${day}, Europe/Berlin).`),
+        heading("Wochenrückblick"),
+        paragraph(`${weekLabel} (Europe/Berlin)`),
         detailList([
           ["Seitenaufrufe", String(visits.total)],
           ["Logins", String(logins)],
-          ["Angesehene Tiere", String(views.total)],
+          ["Tieraufrufe", String(views.total)],
           ["Spenden-Klicks", String(donations.total)],
         ]),
         paragraph("Seitenaufrufe nach Bereich:"),

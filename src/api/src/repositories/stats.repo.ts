@@ -1,6 +1,7 @@
-import { desc, eq, sql } from "drizzle-orm";
+import { between, desc, eq, sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/d1";
 import { getDb, type Env } from "../config/env";
+import type { DayRange } from "../lib/day";
 import type { VisitSection } from "../lib/visit-sections";
 import {
   donationClicksDailyTable,
@@ -55,48 +56,53 @@ export function createStatsRepo(env: Env) {
         .run();
     },
 
-    listVisits(day: string) {
+    listVisits({ start, end }: DayRange) {
+      const count = sql<number>`sum(${pageVisitsDailyTable.count})`;
       return db
-        .select({ section: pageVisitsDailyTable.section, count: pageVisitsDailyTable.count })
+        .select({ section: pageVisitsDailyTable.section, count })
         .from(pageVisitsDailyTable)
-        .where(eq(pageVisitsDailyTable.day, day))
+        .where(between(pageVisitsDailyTable.day, start, end))
+        .groupBy(pageVisitsDailyTable.section)
+        .orderBy(desc(count), pageVisitsDailyTable.section)
         .all();
     },
 
-    findLogins(day: string) {
+    sumLogins({ start, end }: DayRange) {
       return db
-        .select({ count: loginsDailyTable.count })
+        .select({ count: sql<number>`coalesce(sum(${loginsDailyTable.count}), 0)` })
         .from(loginsDailyTable)
-        .where(eq(loginsDailyTable.day, day))
+        .where(between(loginsDailyTable.day, start, end))
         .get();
     },
 
-    listDonationClicks(day: string) {
+    listDonationClicks({ start, end }: DayRange) {
+      const count = sql<number>`sum(${donationClicksDailyTable.count})`;
       return db
         .select({
           orgName: sheltersTable.orgName,
           city: sheltersTable.city,
-          count: donationClicksDailyTable.count,
+          count,
         })
         .from(donationClicksDailyTable)
         .innerJoin(sheltersTable, eq(sheltersTable.id, donationClicksDailyTable.shelterId))
-        .where(eq(donationClicksDailyTable.day, day))
-        .orderBy(desc(donationClicksDailyTable.count), sheltersTable.orgName)
+        .where(between(donationClicksDailyTable.day, start, end))
+        .groupBy(donationClicksDailyTable.shelterId)
+        .orderBy(desc(count), sheltersTable.orgName)
         .all();
     },
 
-    async claimReport(day: string): Promise<boolean> {
+    async claimReport(key: string): Promise<boolean> {
       const rows = await db
         .insert(statsReportsTable)
-        .values({ day })
+        .values({ day: key })
         .onConflictDoNothing()
         .returning({ day: statsReportsTable.day })
         .all();
       return rows.length > 0;
     },
 
-    releaseReport(day: string) {
-      return db.delete(statsReportsTable).where(eq(statsReportsTable.day, day)).run();
+    releaseReport(key: string) {
+      return db.delete(statsReportsTable).where(eq(statsReportsTable.day, key)).run();
     },
   };
 }

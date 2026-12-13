@@ -1,7 +1,7 @@
 import { HTTPException } from "hono/http-exception";
 import type { Env } from "../config/env";
-import { berlinDay, previousDay } from "../lib/day";
-import { dailyStatsTemplate } from "../lib/email-templates";
+import { berlinDay, previousBerlinWeek } from "../lib/day";
+import { weeklyStatsTemplate } from "../lib/email-templates";
 import { sendMail } from "../lib/mail";
 import { notifyRecipient } from "../lib/notify";
 import { donationClickSchema, recordVisitSchema, shelterIdSchema } from "../lib/zod";
@@ -46,31 +46,31 @@ export function createStatsService(env: Env) {
   };
 }
 
-export async function sendDailyStats(env: Env, now: Date = new Date()): Promise<void> {
+export async function sendWeeklyStats(env: Env, now: Date): Promise<void> {
   const to = notifyRecipient();
   if (!to) return;
 
-  const day = previousDay(berlinDay(now));
+  const week = previousBerlinWeek(now);
+  const reportKey = `week:${week.start}`;
   const repo = createStatsRepo(env);
-  // the claim row makes the job idempotent; a failed send releases it
-  if (!(await repo.claimReport(day))) return;
+  if (!(await repo.claimReport(reportKey))) return;
 
   try {
     const impressions = createImpressionRepo(env);
     const [visits, logins, viewTotal, viewTop, clicks] = await Promise.all([
-      repo.listVisits(day),
-      repo.findLogins(day),
-      impressions.sumOnDay(day),
-      impressions.topOnDay(day, TOP_ANIMALS),
-      repo.listDonationClicks(day),
+      repo.listVisits(week),
+      repo.sumLogins(week),
+      impressions.sumInRange(week),
+      impressions.topInRange(week, TOP_ANIMALS),
+      repo.listDonationClicks(week),
     ]);
     await sendMail(
-      dailyStatsTemplate({
+      weeklyStatsTemplate({
         to,
-        day,
+        week,
         visits: {
           total: visits.reduce((sum, row) => sum + row.count, 0),
-          bySection: [...visits].sort((a, b) => b.count - a.count),
+          bySection: visits,
         },
         logins: logins?.count ?? 0,
         views: { total: Number(viewTotal?.n) || 0, top: viewTop },
@@ -81,7 +81,7 @@ export async function sendDailyStats(env: Env, now: Date = new Date()): Promise<
       }),
     );
   } catch (error: unknown) {
-    await repo.releaseReport(day).catch(() => undefined);
+    await repo.releaseReport(reportKey).catch(() => undefined);
     throw error;
   }
 }

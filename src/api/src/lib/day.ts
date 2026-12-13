@@ -12,6 +12,14 @@ export function berlinDay(date: Date = new Date()): string {
   return `${parts.year}-${parts.month}-${parts.day}`;
 }
 
-export function previousDay(day: string): string {
-  return new Date(Date.parse(`${day}T00:00:00Z`) - DAY_MS).toISOString().slice(0, 10);
+export type DayRange = { start: string; end: string };
+
+export function previousBerlinWeek(date: Date): DayRange {
+  // Use UTC arithmetic on Berlin calendar dates so DST never shifts a boundary.
+  const today = new Date(berlinDay(date));
+  const monday = today.getTime() - ((today.getUTCDay() + 6) % 7) * DAY_MS;
+  return {
+    start: new Date(monday - 7 * DAY_MS).toISOString().slice(0, 10),
+    end: new Date(monday - DAY_MS).toISOString().slice(0, 10),
+  };
 }

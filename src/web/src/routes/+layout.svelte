@@ -57,5 +57,7 @@
 	</div>
 {/if}
 
-<ReviewWidget user={data.user} fab={!appShell} />
-<SupportWidget user={data.user} fab={!appShell} />
+{#if data.user}
+	<ReviewWidget user={data.user} fab={ownChrome && !appShell} />
+{/if}
+<SupportWidget user={data.user} fab={ownChrome && !appShell} />

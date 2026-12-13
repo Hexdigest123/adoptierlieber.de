@@ -62,7 +62,6 @@ html {
 	--animate-hero-in: hero-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
 	--animate-hero-in-delayed: hero-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
 	--animate-hero-in-late: hero-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
-	--animate-hero-hint: hero-hint 2s ease-in-out 0.9s infinite;
 
 	@keyframes hero-in {
 		from {
@@ -72,16 +71,6 @@ html {
 		to {
 			opacity: 1;
 			transform: translateY(0);
-		}
-	}
-
-	@keyframes hero-hint {
-		0%,
-		100% {
-			transform: translateY(0);
-		}
-		50% {
-			transform: translateY(0.4rem);
 		}
 	}
 }

@@ -1,7 +1,8 @@
-import { and, desc, eq, gte, inArray, lt, sql } from "drizzle-orm";
-import { inChunks } from "../lib/d1";
+import { and, between, desc, eq, gte, inArray, lt, sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/d1";
 import { getDb, type Env } from "../config/env";
+import { inChunks } from "../lib/d1";
+import type { DayRange } from "../lib/day";
 import { animalImpressionsDailyTable, animalsTable, sheltersTable } from "../schema";
 
 export function createImpressionRepo(env: Env) {
@@ -10,26 +11,28 @@ export function createImpressionRepo(env: Env) {
   });
 
   return {
-    sumOnDay(day: string) {
+    sumInRange({ start, end }: DayRange) {
       return db
         .select({ n: sql<number>`coalesce(sum(${animalImpressionsDailyTable.count}), 0)` })
         .from(animalImpressionsDailyTable)
-        .where(eq(animalImpressionsDailyTable.day, day))
+        .where(between(animalImpressionsDailyTable.day, start, end))
         .get();
     },
 
-    topOnDay(day: string, limit: number) {
+    topInRange({ start, end }: DayRange, limit: number) {
+      const count = sql<number>`sum(${animalImpressionsDailyTable.count})`;
       return db
         .select({
           animalName: animalsTable.name,
           orgName: sheltersTable.orgName,
-          count: animalImpressionsDailyTable.count,
+          count,
         })
         .from(animalImpressionsDailyTable)
         .innerJoin(animalsTable, eq(animalsTable.id, animalImpressionsDailyTable.animalId))
         .innerJoin(sheltersTable, eq(sheltersTable.id, animalsTable.shelterId))
-        .where(eq(animalImpressionsDailyTable.day, day))
-        .orderBy(desc(animalImpressionsDailyTable.count), animalsTable.name)
+        .where(between(animalImpressionsDailyTable.day, start, end))
+        .groupBy(animalImpressionsDailyTable.animalId)
+        .orderBy(desc(count), animalsTable.name)
         .limit(limit)
         .all();
     },
