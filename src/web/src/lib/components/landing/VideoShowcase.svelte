@@ -50,6 +50,7 @@
 				type="button"
 				class="group absolute inset-0 grid cursor-pointer place-items-center rounded-3xl bg-sand-950/10 focus-ring hover:bg-transparent focus-visible:-outline-offset-4"
 				aria-label={m.hero_video()}
+				aria-describedby="tour-text"
 				onclick={play}
 			>
 				<span
@@ -60,12 +61,5 @@
 			</button>
 		{/if}
 	</div>
-	<details class="mx-auto mt-5 max-w-2xl text-sand-700">
-		<summary
-			class="mx-auto w-fit cursor-pointer rounded font-medium focus-ring hover:text-coral-700"
-		>
-			{m.tour_transcript()}
-		</summary>
-		<p class="mt-3 text-left leading-relaxed" id="tour-text">{m.tour_text()}</p>
-	</details>
+	<p id="tour-text" hidden>{m.tour_text()}</p>
 </section>
