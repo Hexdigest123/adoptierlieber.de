@@ -44,7 +44,16 @@
 			<p class="max-w-md text-sm text-sand-700">{m.footer_tagline()}</p>
 		</div>
 		<div class="flex flex-col items-center gap-4 sm:items-end">
-			<nav aria-label={m.brand_name()} class="flex items-center gap-6">
+			<nav
+				aria-label={m.brand_name()}
+				class="flex flex-wrap items-center justify-center gap-x-5 sm:justify-end"
+			>
+				<a
+					href={resolve("/pricing")}
+					class="py-2 text-sm font-medium text-sand-700 underline-offset-2 focus-ring hover:text-coral-700 hover:underline"
+				>
+					{m.header_nav_pricing()}
+				</a>
 				<a
 					href={resolve("/impressum")}
 					class="py-2 text-sm font-medium text-sand-700 underline-offset-2 focus-ring hover:text-coral-700 hover:underline"

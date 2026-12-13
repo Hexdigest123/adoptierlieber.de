@@ -5,6 +5,7 @@
 	import Send from "lucide-svelte/icons/send";
 	import Mail from "lucide-svelte/icons/mail";
 	import { m } from "$lib/paraglide/messages";
+	import { monthlyHostingPrice } from "$lib/pricing";
 	import Button from "$lib/components/ui/Button.svelte";
 	import Card from "$lib/components/ui/Card.svelte";
 	import Input from "$lib/components/ui/Input.svelte";
@@ -49,7 +50,14 @@
 			>
 				{m.contact_title()}
 			</h2>
-			<p class="mt-4 text-lg leading-relaxed text-pretty text-sand-700">{m.contact_subtitle()}</p>
+			<p class="mt-4 text-lg leading-relaxed text-pretty text-sand-700">
+				{m.contact_subtitle({ price: monthlyHostingPrice() })}
+				<a
+					href={resolve("/pricing")}
+					class="font-semibold text-coral-700 underline underline-offset-4 focus-ring hover:text-coral-800"
+					>{m.pricing_link()}</a
+				>
+			</p>
 			<a
 				href="mailto:{m.legal_email()}"
 				class="mt-4 inline-flex items-center gap-2 rounded text-base font-semibold text-coral-700 underline-offset-4 focus-ring hover:underline"

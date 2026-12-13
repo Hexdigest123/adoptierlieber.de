@@ -2,7 +2,9 @@
 	import ArrowRight from "lucide-svelte/icons/arrow-right";
 	import PawPrint from "lucide-svelte/icons/paw-print";
 	import Play from "lucide-svelte/icons/play";
+	import { resolve } from "$app/paths";
 	import { m } from "$lib/paraglide/messages";
+	import { monthlyHostingPrice } from "$lib/pricing";
 	import Button from "$lib/components/ui/Button.svelte";
 
 	let { onplay }: { onplay: () => void } = $props();
@@ -14,12 +16,17 @@
 	class="scroll-mt-22 overflow-hidden bg-peach-50 pt-9 pb-14 text-center sm:pt-[clamp(2rem,5vh,4rem)] sm:pb-20"
 >
 	<div class="relative z-10 mx-auto w-fit px-4">
-		<div
-			class="inline-flex animate-hero-in items-center gap-2 rounded-full bg-coral-100 px-4 py-2 text-sm font-semibold text-coral-700"
+		<a
+			href={resolve("/pricing")}
+			class="group inline-flex animate-hero-in items-center gap-2 rounded-full bg-coral-100 px-4 py-2 text-sm font-semibold text-coral-700 focus-ring hover:bg-coral-200"
 		>
 			<PawPrint class="size-4 -rotate-12 fill-current" aria-hidden="true" />
-			{m.hero_free()}
-		</div>
+			{m.hero_pricing({ price: monthlyHostingPrice() })}
+			<ArrowRight
+				class="size-4 transition-transform group-hover:translate-x-0.5"
+				aria-hidden="true"
+			/>
+		</a>
 		<h1
 			id="hero-title"
 			class="relative mx-auto mt-5 w-fit animate-hero-in text-[clamp(2.25rem,11.3vw,5.375rem)] leading-[1.025] font-[780] tracking-[-0.03em] text-sand-950"
