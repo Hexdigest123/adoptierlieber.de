@@ -3,7 +3,7 @@
 	import { resolve } from "$app/paths";
 	import { page } from "$app/state";
 	import { enhance } from "$app/forms";
-	import { browser } from "$app/environment";
+	import { browser } from "$app/env";
 	import { tick } from "svelte";
 	import { m } from "$lib/paraglide/messages";
 	import AuthCard from "$lib/components/auth/AuthCard.svelte";
@@ -261,13 +261,13 @@
 			method="POST"
 			enctype="multipart/form-data"
 			class="flex flex-col gap-5"
-			use:enhance={() => {
+			{@attach enhance(() => {
 				return async ({ result, update }) => {
 					await update();
 					// The token was spent (or rejected); the next attempt needs a new one.
 					if (result.type === "failure" || result.type === "error") captcha?.reset();
 				};
-			}}
+			})}
 		>
 			{#if form?.registerError}
 				<FormStatus type="error">{errorMessages[form.registerError]()}</FormStatus>
@@ -277,7 +277,7 @@
 				<FormStatus type="error">{m.wizard_fields_invalid()}</FormStatus>
 			{/if}
 
-			<fieldset class="wizard-step" class:hidden={!show("type")}>
+			<fieldset class={["wizard-step", { hidden: !show("type") }]}>
 				<legend class="sr-only">{m.auth_register_subtitle()}</legend>
 				<div class="grid grid-cols-2 gap-3">
 					<label
@@ -319,7 +319,7 @@
 				</div>
 			</fieldset>
 
-			<div class="wizard-step flex flex-col gap-5" class:hidden={!show("account")}>
+			<div class={["wizard-step flex flex-col gap-5", { hidden: !show("account") }]}>
 				<h2 class="text-base font-bold text-sand-950">
 					{m.auth_register_account_section()}
 				</h2>
@@ -366,7 +366,7 @@
 				/>
 			</div>
 
-			<div class="wizard-step flex flex-col gap-5" class:hidden={!show("shelter")}>
+			<div class={["wizard-step flex flex-col gap-5", { hidden: !show("shelter") }]}>
 				<h2 class="text-base font-bold text-sand-950">
 					{m.auth_register_shelter_section()}
 				</h2>
@@ -445,8 +445,10 @@
 			</div>
 
 			<div
-				class="wizard-step flex flex-col gap-5"
-				class:hidden={accountType !== "adopter" || !show("address")}
+				class={[
+					"wizard-step flex flex-col gap-5",
+					{ hidden: accountType !== "adopter" || !show("address") },
+				]}
 			>
 				<h2 class="text-base font-bold text-sand-950">
 					{m.auth_register_address_section()}
@@ -495,16 +497,16 @@
 				{/if}
 			</div>
 
-			<div class="wizard-step flex flex-col items-center gap-4" class:hidden={!show("picture")}>
+			<div class={["wizard-step flex flex-col items-center gap-4", { hidden: !show("picture") }]}>
 				<h2 class="text-base font-bold text-sand-950">
 					{m.wizard_picture_title()}
 				</h2>
 				<p class="text-center text-sm text-sand-700">{m.wizard_picture_subtitle()}</p>
 				<Avatar name={displayName || name} src={previewUrl} size="lg" />
 				<label class="inline-flex">
-					<span class="sr-only"
-						>{previewUrl ? m.wizard_picture_change() : m.wizard_picture_choose()}</span
-					>
+					<span class="sr-only">
+						{previewUrl ? m.wizard_picture_change() : m.wizard_picture_choose()}
+					</span>
 					<input
 						bind:this={avatarInput}
 						class="sr-only"
@@ -522,7 +524,7 @@
 				<p class="text-sm text-sand-600">{m.wizard_picture_hint()}</p>
 			</div>
 
-			<div class="wizard-step flex flex-col gap-4" class:hidden={!show("review")}>
+			<div class={["wizard-step flex flex-col gap-4", { hidden: !show("review") }]}>
 				<h2 class="text-base font-bold text-sand-950">
 					{m.wizard_review_title()}
 				</h2>
@@ -585,14 +587,15 @@
 					{:else}
 						<Button type="button" fullWidth onclick={() => void next()}>{m.wizard_next()}</Button>
 						{#if current === "picture"}
-							<Button type="button" variant="ghost" fullWidth onclick={skipPicture}
-								>{m.wizard_skip()}</Button
-							>
+							<Button type="button" variant="ghost" fullWidth onclick={skipPicture}>
+								{m.wizard_skip()}
+							</Button>
 						{/if}
 					{/if}
 					{#if step > 0}
-						<Button type="button" variant="ghost" fullWidth onclick={back}>{m.wizard_back()}</Button
-						>
+						<Button type="button" variant="ghost" fullWidth onclick={back}>
+							{m.wizard_back()}
+						</Button>
 					{/if}
 				</div>
 			{:else}

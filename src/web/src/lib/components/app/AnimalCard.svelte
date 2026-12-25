@@ -50,8 +50,8 @@
 		<div class="flex flex-1 flex-col gap-1.5 p-5">
 			<p class="text-2xl font-bold text-sand-950">
 				{animal.name}<span class="text-lg font-medium text-sand-600">
-					, {ageLabel(animal.age_months, animal.age_unknown)}</span
-				>
+					, {ageLabel(animal.age_months, animal.age_unknown)}
+				</span>
 			</p>
 			<p class="text-sm font-medium text-coral-700">{meta}</p>
 			{#if bond}

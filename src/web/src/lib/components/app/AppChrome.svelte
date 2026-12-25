@@ -171,7 +171,7 @@
 
 			<nav class="hidden items-center gap-1 md:flex" aria-label={m.app_nav_label()}>
 				{#each tabs as tab (tab.href)}
-					{@const active = tabActive(tab.href, tab.exact)}
+					{const active = $derived(tabActive(tab.href, tab.exact))}
 					<a
 						href={resolve(tab.href)}
 						aria-current={active ? "page" : undefined}
@@ -183,14 +183,16 @@
 						{#if tab.href === "/app/likes" && likeCount > 0}
 							<span
 								class="ml-1.5 inline-block min-w-5 rounded-full bg-coral-600 px-1.5 text-center text-xs leading-5 font-semibold text-white"
-								>{likeCount}</span
 							>
+								{likeCount}
+							</span>
 						{/if}
 						{#if tab.href === "/app/messages" && unreadMessages > 0}
 							<span
 								class="ml-1.5 inline-block min-w-5 rounded-full bg-coral-600 px-1.5 text-center text-xs leading-5 font-semibold text-white"
-								>{unreadMessages}</span
 							>
+								{unreadMessages}
+							</span>
 						{/if}
 					</a>
 				{/each}
@@ -248,7 +250,7 @@
 	>
 		<div class="mx-auto grid max-w-6xl grid-cols-5">
 			{#each tabs as tab (tab.href)}
-				{@const active = tabActive(tab.href, tab.exact)}
+				{const active = $derived(tabActive(tab.href, tab.exact))}
 				<a
 					href={resolve(tab.href)}
 					aria-label={tab.label()}
@@ -263,14 +265,16 @@
 							{#if tab.href === "/app/likes" && likeCount > 0}
 								<span
 									class="absolute -top-2 -right-3 min-w-4 rounded-full bg-coral-600 px-1 text-center text-xs leading-4 font-semibold text-white"
-									>{likeCount}</span
 								>
+									{likeCount}
+								</span>
 							{/if}
 							{#if tab.href === "/app/messages" && unreadMessages > 0}
 								<span
 									class="absolute -top-2 -right-3 min-w-4 rounded-full bg-coral-600 px-1 text-center text-xs leading-4 font-semibold text-white"
-									>{unreadMessages}</span
 								>
+									{unreadMessages}
+								</span>
 							{/if}
 						</span>
 					{:else}

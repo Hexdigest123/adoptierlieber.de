@@ -1,4 +1,4 @@
-import type { ClientInit } from "@sveltejs/kit";
+import type { ClientInit } from "@sveltejs/kit/hooks";
 import { isMfaSetupRequired, MFA_SETUP_PATH } from "$lib/mfa-setup";
 
 function onSetupPath(): boolean {

@@ -82,7 +82,7 @@
 			</a>
 			{#if current}
 				{#if memberships.length > 1}
-					<div class="relative" use:dismissable={() => (switchOpen = false)}>
+					<div class="relative" {@attach dismissable(() => (switchOpen = false))}>
 						<button
 							type="button"
 							class="flex max-w-[14rem] cursor-pointer items-center gap-1 truncate rounded-full px-2 py-1 text-sm font-semibold text-sand-900 focus-ring hover:bg-peach-100 sm:max-w-xs"
@@ -121,7 +121,7 @@
 
 		<nav class="hidden items-center gap-1 md:flex" aria-label={m.shelter_nav()}>
 			{#each tabs as tab (tab.href)}
-				{@const Icon = tab.icon}
+				{const Icon = $derived(tab.icon)}
 				<a
 					href={tab.href}
 					class="relative flex items-center gap-2 rounded-full px-3 py-2 text-sm font-medium focus-ring {active(
@@ -161,9 +161,9 @@
 {:else if status === "rejected"}
 	<div class="border-b border-coral-300 bg-coral-50 px-4 py-2 text-center text-sm text-coral-950">
 		{m.shelter_banner_rejected()}
-		<a href="mailto:pierre@adoptierlieber.de" class="font-semibold underline"
-			>{m.shelter_banner_support()}</a
-		>
+		<a href="mailto:pierre@adoptierlieber.de" class="font-semibold underline">
+			{m.shelter_banner_support()}
+		</a>
 	</div>
 {/if}
 
@@ -173,7 +173,7 @@
 >
 	<div class="grid grid-cols-4">
 		{#each tabs as tab (tab.href)}
-			{@const Icon = tab.icon}
+			{const Icon = $derived(tab.icon)}
 			<a
 				href={tab.href}
 				aria-label={tab.label}

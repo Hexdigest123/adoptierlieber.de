@@ -1,4 +1,4 @@
-import { env } from "$env/dynamic/public";
+import { PUBLIC_API_URL } from "$app/env/public";
 import { clientAddress, stampApiHeaders } from "$lib/server/api-proxy";
 import type { RequestHandler } from "./$types";
 
@@ -59,7 +59,7 @@ function crossOrigin(request: Request, origin: string, upgrade: boolean): boolea
  * keys on the client, not this worker, and can tell our hop from a spoofed one.
  */
 const proxy: RequestHandler = async ({ request, fetch, getClientAddress }) => {
-	const base = env.PUBLIC_API_URL;
+	const base = PUBLIC_API_URL;
 	if (!base) {
 		return new Response("PUBLIC_API_URL is not configured", { status: 500 });
 	}

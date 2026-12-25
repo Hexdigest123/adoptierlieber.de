@@ -70,7 +70,7 @@
 			from: String(next.get("from") ?? ""),
 			to: String(next.get("to") ?? ""),
 		});
-		void goto(resolve(`/admin/audit?${params}`), { keepFocus: true, noScroll: true });
+		void goto(resolve(`/admin/audit?${params}`), { reset: false });
 	}
 </script>
 
@@ -136,9 +136,9 @@
 						<span class="text-sm font-semibold text-sand-950">
 							{labels[row.action] ? labels[row.action]() : row.action}
 						</span>
-						<span class="ml-auto text-xs text-sand-500 tabular-nums"
-							>{formatDate(row.created_at)}</span
-						>
+						<span class="ml-auto text-xs text-sand-500 tabular-nums">
+							{formatDate(row.created_at)}
+						</span>
 					</div>
 					<p class="mt-2 text-sm text-sand-800">{row.actor_name} → {row.target_label}</p>
 					{#if row.reason}

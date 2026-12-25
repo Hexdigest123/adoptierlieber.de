@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { untrack } from "svelte";
-	import { browser } from "$app/environment";
+	import { browser } from "$app/env";
 	import { goto } from "$app/navigation";
 	import { resolve } from "$app/paths";
 	import { m } from "$lib/paraglide/messages";
@@ -912,11 +912,12 @@
 	{:else}
 		<div class="grid gap-4 sm:grid-cols-2">
 			{#each careFields(draft) as field (field.id)}
-				{@const careKey =
+				{const careKey = $derived(
 					field.id === "house"
 						? "house_trained"
-						: (field.id as Exclude<PublishField, "house_trained">)}
-				{@const careError = fieldError(prefix, careKey)}
+						: (field.id as Exclude<PublishField, "house_trained">),
+				)}
+				{const careError = $derived(fieldError(prefix, careKey))}
 				<Select
 					id="{prefix}-{field.id}"
 					label={field.label}
@@ -956,7 +957,7 @@
 	{/if}
 
 	{#if creating}
-		<fieldset class="wizard-step" class:hidden={!show("type")}>
+		<fieldset class={["wizard-step", { hidden: !show("type") }]}>
 			<legend class="mb-3 text-lg font-bold text-sand-950">{m.shelter_wizard_type_title()}</legend>
 			<p class="mb-4 text-sm text-sand-700">{m.shelter_wizard_type_subtitle()}</p>
 			<div class="grid gap-3 sm:grid-cols-2">
@@ -1002,8 +1003,7 @@
 		</fieldset>
 
 		<fieldset
-			class="wizard-step flex flex-col gap-4"
-			class:hidden={kind !== "pair" || !show("partner")}
+			class={["wizard-step flex flex-col gap-4", { hidden: kind !== "pair" || !show("partner") }]}
 		>
 			<legend class="text-lg font-bold text-sand-950">{m.shelter_animal_group()}</legend>
 			<p class="text-sm text-sand-700">{m.shelter_animal_group_hint()}</p>
@@ -1061,9 +1061,9 @@
 									class="sr-only"
 									disabled={readonly || existingChoices(index).length === 0}
 								/>
-								<span class="text-sm font-bold text-sand-950"
-									>{m.shelter_wizard_linked_existing()}</span
-								>
+								<span class="text-sm font-bold text-sand-950">
+									{m.shelter_wizard_linked_existing()}
+								</span>
 							</label>
 						</div>
 						{#if entry.mode === "existing"}
@@ -1108,8 +1108,10 @@
 	{/if}
 
 	<section
-		class="wizard-step rounded-2xl border border-sand-200 bg-white p-5"
-		class:hidden={!show("basics")}
+		class={[
+			"wizard-step rounded-2xl border border-sand-200 bg-white p-5",
+			{ hidden: !show("basics") },
+		]}
 	>
 		<h2 class="text-lg font-bold text-sand-950">{m.shelter_animal_basics()}</h2>
 		<div class="mt-4">
@@ -1118,8 +1120,10 @@
 	</section>
 
 	<section
-		class="wizard-step rounded-2xl border border-sand-200 bg-white p-5"
-		class:hidden={!show("story")}
+		class={[
+			"wizard-step rounded-2xl border border-sand-200 bg-white p-5",
+			{ hidden: !show("story") },
+		]}
 	>
 		<h2 class="text-lg font-bold text-sand-950">{m.shelter_animal_story()}</h2>
 		<div class="mt-4">
@@ -1128,8 +1132,10 @@
 	</section>
 
 	<section
-		class="wizard-step rounded-2xl border border-sand-200 bg-white p-5"
-		class:hidden={!show("care")}
+		class={[
+			"wizard-step rounded-2xl border border-sand-200 bg-white p-5",
+			{ hidden: !show("care") },
+		]}
 	>
 		<h2 class="text-lg font-bold text-sand-950">{m.shelter_animal_care()}</h2>
 		<div class="mt-4">
@@ -1145,7 +1151,7 @@
 					{#if selectedPartnerIds.length}
 						<ul class="flex flex-col gap-2">
 							{#each selectedPartnerIds as id (id)}
-								{@const row = partnerChoices.find((entry) => entry.id === id)}
+								{const row = $derived(partnerChoices.find((entry) => entry.id === id))}
 								<li class="flex items-center justify-between gap-2 rounded-xl bg-sand-50 px-3 py-2">
 									<span class="text-sm font-medium text-sand-900">
 										{row ? `${row.name} ${speciesLabel(row.species)}` : id}
@@ -1201,8 +1207,10 @@
 		{#each companions as entry, index (entry.key)}
 			{#if entry.mode === "new"}
 				<section
-					class="wizard-step rounded-2xl border border-sand-200 bg-white p-5"
-					class:hidden={!show(`partner_basics_${index}`)}
+					class={[
+						"wizard-step rounded-2xl border border-sand-200 bg-white p-5",
+						{ hidden: !show(`partner_basics_${index}`) },
+					]}
 				>
 					<h2 class="text-lg font-bold text-sand-950">
 						{m.shelter_animal_basics()}
@@ -1213,8 +1221,10 @@
 					</div>
 				</section>
 				<section
-					class="wizard-step rounded-2xl border border-sand-200 bg-white p-5"
-					class:hidden={!show(`partner_story_${index}`)}
+					class={[
+						"wizard-step rounded-2xl border border-sand-200 bg-white p-5",
+						{ hidden: !show(`partner_story_${index}`) },
+					]}
 				>
 					<h2 class="text-lg font-bold text-sand-950">
 						{m.shelter_animal_story()}
@@ -1225,8 +1235,10 @@
 					</div>
 				</section>
 				<section
-					class="wizard-step rounded-2xl border border-sand-200 bg-white p-5"
-					class:hidden={!show(`partner_care_${index}`)}
+					class={[
+						"wizard-step rounded-2xl border border-sand-200 bg-white p-5",
+						{ hidden: !show(`partner_care_${index}`) },
+					]}
 				>
 					<h2 class="text-lg font-bold text-sand-950">
 						{m.shelter_animal_care()}
@@ -1241,7 +1253,7 @@
 	{/if}
 
 	{#if creating}
-		<section class="wizard-step flex flex-col gap-4" class:hidden={!show("review")}>
+		<section class={["wizard-step flex flex-col gap-4", { hidden: !show("review") }]}>
 			<h2 class="text-lg font-bold text-sand-950">{m.wizard_review_title()}</h2>
 			<p class="text-sm text-sand-700">{m.wizard_review_subtitle()}</p>
 			<div class="rounded-2xl border border-sand-200 bg-white p-5">
@@ -1418,7 +1430,7 @@
 			role="dialog"
 			aria-modal="true"
 			aria-label={m.shelter_preview_title()}
-			use:dialog={() => (previewOpen = false)}
+			{@attach dialog(() => (previewOpen = false))}
 		>
 			<div class="mb-3 flex items-start justify-between gap-3">
 				<p class="text-sm font-medium text-sand-700">{m.shelter_preview_title()}</p>
@@ -1438,16 +1450,16 @@
 			role="dialog"
 			aria-modal="true"
 			aria-labelledby="unpublish-title"
-			use:dialog={() => (confirmUnpublish = false)}
+			{@attach dialog(() => (confirmUnpublish = false))}
 		>
 			<p id="unpublish-title" class="font-semibold text-sand-950">
 				{m.shelter_unpublish_confirm()}
 			</p>
 			<div class="mt-4 flex gap-2">
 				<Button onclick={unpublish}>{m.shelter_unpublish()}</Button>
-				<Button variant="ghost" onclick={() => (confirmUnpublish = false)}
-					>{m.shelter_interest_cancel()}</Button
-				>
+				<Button variant="ghost" onclick={() => (confirmUnpublish = false)}>
+					{m.shelter_interest_cancel()}
+				</Button>
 			</div>
 		</div>
 	</div>
@@ -1460,7 +1472,7 @@
 			role="dialog"
 			aria-modal="true"
 			aria-labelledby="home-title"
-			use:dialog={() => (confirmHome = false)}
+			{@attach dialog(() => (confirmHome = false))}
 		>
 			<p id="home-title" class="font-semibold text-sand-950">{m.shelter_home_confirm()}</p>
 			<div class="mt-3">
@@ -1468,9 +1480,9 @@
 			</div>
 			<div class="mt-4 flex gap-2">
 				<Button onclick={markHome}>{m.shelter_found_home()}</Button>
-				<Button variant="ghost" onclick={() => (confirmHome = false)}
-					>{m.shelter_interest_cancel()}</Button
-				>
+				<Button variant="ghost" onclick={() => (confirmHome = false)}>
+					{m.shelter_interest_cancel()}
+				</Button>
 			</div>
 		</div>
 	</div>

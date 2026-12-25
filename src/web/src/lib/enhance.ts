@@ -1,6 +1,6 @@
-import type { SubmitFunction } from "@sveltejs/kit";
+import type { SubmitFunction } from "$app/forms";
 
-/** `use:enhance` handler that keeps typed values after a failed submit but wipes password inputs. */
+/** Keep typed values after a failed submit but wipe password inputs. */
 export const clearPasswordsOnFailure: SubmitFunction = ({ formElement }) => {
 	return async ({ result, update }) => {
 		await update();

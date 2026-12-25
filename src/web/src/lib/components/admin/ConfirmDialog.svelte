@@ -53,7 +53,7 @@
 			role="dialog"
 			aria-modal="true"
 			aria-labelledby="admin-confirm-title"
-			use:dialog={onclose}
+			{@attach dialog(onclose)}
 			class="relative z-10 w-full max-w-md rounded-2xl border border-sand-200 bg-white p-6 shadow-lg"
 		>
 			<h2 id="admin-confirm-title" class="text-lg font-bold text-sand-950">{title}</h2>

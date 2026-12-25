@@ -96,7 +96,7 @@
 
 	<header>
 		<h1 class="text-xl font-black text-sand-950">
-			<a href={resolve(`/app/animals/${data.thread.animal_id}`)} class="focus-ring">
+			<a href={resolve("/app/animals/[id]", { id: data.thread.animal_id })} class="focus-ring">
 				{data.thread.animal_name}
 			</a>
 		</h1>
@@ -124,9 +124,9 @@
 				<p class="whitespace-pre-wrap">
 					{message.kind === "system" ? systemLabel(message.body) : message.body}
 				</p>
-				<time datetime={message.created_at} class="mt-0.5 block text-right text-xs opacity-70"
-					>{formatTime(message.created_at)}</time
-				>
+				<time datetime={message.created_at} class="mt-0.5 block text-right text-xs opacity-70">
+					{formatTime(message.created_at)}
+				</time>
 			</li>
 		{/each}
 	</ul>

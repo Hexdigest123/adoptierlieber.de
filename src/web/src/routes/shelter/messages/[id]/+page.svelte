@@ -231,12 +231,12 @@
 			role="dialog"
 			aria-modal="true"
 			aria-label={data.thread.adopter_name}
-			use:dialog={() => (showProfile = false)}
+			{@attach dialog(() => (showProfile = false))}
 		>
 			<div class="flex justify-end">
-				<Button variant="ghost" size="sm" onclick={() => (showProfile = false)}
-					>{m.shelter_interest_cancel()}</Button
-				>
+				<Button variant="ghost" size="sm" onclick={() => (showProfile = false)}>
+					{m.shelter_interest_cancel()}
+				</Button>
 			</div>
 			{@render profile()}
 		</div>

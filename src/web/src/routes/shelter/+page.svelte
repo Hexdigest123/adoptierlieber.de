@@ -90,9 +90,9 @@
 				{m.shelter_coach_title()}
 			</Button>
 		{/if}
-		<Button href={resolve("/shelter/animals/new")} size="sm"
-			>{data.hasAnimals ? m.shelter_animal_add() : m.shelter_animal_new()}</Button
-		>
+		<Button href={resolve("/shelter/animals/new")} size="sm">
+			{data.hasAnimals ? m.shelter_animal_add() : m.shelter_animal_new()}
+		</Button>
 	</div>
 </div>
 
@@ -141,9 +141,9 @@
 <section class="mt-8">
 	<div class="flex items-center justify-between">
 		<h2 class="text-lg font-bold text-sand-950">{m.shelter_recent_title()}</h2>
-		<a href={resolve("/shelter/messages")} class="text-sm font-medium text-coral-700"
-			>{m.shelter_recent_all()}</a
-		>
+		<a href={resolve("/shelter/messages")} class="text-sm font-medium text-coral-700">
+			{m.shelter_recent_all()}
+		</a>
 	</div>
 	{#if data.dashboard.recent_threads.length === 0}
 		<p class="mt-3 text-sm text-sand-600">{m.shelter_messages_empty()}</p>

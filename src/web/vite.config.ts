@@ -1,4 +1,5 @@
 import { paraglideVitePlugin } from "@inlang/paraglide-js";
+import { fileURLToPath } from "node:url";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "vitest/config";
 import { playwright } from "@vitest/browser-playwright";
@@ -6,6 +7,7 @@ import adapter from "@sveltejs/adapter-cloudflare";
 import { sveltekit } from "@sveltejs/kit/vite";
 
 export default defineConfig(({ command }) => ({
+	resolve: { alias: { $lib: fileURLToPath(new URL("./src/lib", import.meta.url)) } },
 	plugins: [
 		tailwindcss(),
 		sveltekit({
@@ -16,7 +18,7 @@ export default defineConfig(({ command }) => ({
 			},
 			adapter: adapter(),
 			// `vite dev` reads the repo-root .env (shared with the API). Builds keep the default,
-			// so a local .env never reaches a deploy; Workers get PUBLIC_API_URL from wrangler vars.
+			// so deployed Workers get PUBLIC_API_URL from cloudflare.config.ts.
 			env: { dir: command === "serve" ? "../.." : "." },
 			// Nonces on SSR pages, hashes on prerendered ones. hooks.server.ts adds
 			// frame-ancestors only to responses that do not already carry this policy.

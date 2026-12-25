@@ -22,5 +22,5 @@ export function backPath(from: string | null): OriginPath {
 /** In-app animal page that remembers the list it was opened from (for its back link). */
 export function animalHref(id: string, from: string | null): ResolvedPathname {
 	if (!isAnimalOrigin(from)) return resolve("/app/animals/[id]", { id });
-	return resolve(`/app/animals/${id}?from=${from}`);
+	return resolve(`/app/animals/[id]?from=${from}`, { id });
 }

@@ -200,9 +200,9 @@
 				<p class="text-xl font-bold text-sand-900">{m.app_empty_filters_title()}</p>
 				<p class="mt-2 text-sm text-sand-700">{m.app_empty_filters_text({ range: rangeLabel })}</p>
 				<div class="mt-4 flex flex-wrap justify-center gap-2">
-					<Button variant="outline" size="sm" onclick={() => void widen()}
-						>{m.app_widen_range()}</Button
-					>
+					<Button variant="outline" size="sm" onclick={() => void widen()}>
+						{m.app_widen_range()}
+					</Button>
 					<Button variant="ghost" size="sm" onclick={clearFilters}>{m.app_clear_species()}</Button>
 				</div>
 			{:else if total === 0 && inRange === 0 && outsideRange === 0}
@@ -212,9 +212,9 @@
 				<p class="text-xl font-bold text-sand-900">{m.app_empty_filters_title()}</p>
 				<p class="mt-2 text-sm text-sand-700">{m.app_empty_filters_text({ range: rangeLabel })}</p>
 				<div class="mt-4">
-					<Button variant="outline" size="sm" onclick={() => void widen()}
-						>{m.app_widen_range()}</Button
-					>
+					<Button variant="outline" size="sm" onclick={() => void widen()}>
+						{m.app_widen_range()}
+					</Button>
 				</div>
 			{/if}
 		</div>

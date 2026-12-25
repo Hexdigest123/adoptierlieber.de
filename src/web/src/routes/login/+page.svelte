@@ -53,7 +53,7 @@
 	subtitle={mfaRequired ? m.auth_totp_subtitle() : m.auth_login_subtitle()}
 >
 	{#if mfaRequired && form && "mfaToken" in form}
-		<form method="POST" action="?/totp" class="flex flex-col gap-5" use:enhance>
+		<form method="POST" action="?/totp" class="flex flex-col gap-5" {@attach enhance()}>
 			<input type="hidden" name="mfaToken" value={form.mfaToken} />
 			<input type="hidden" name="email" value={form.email ?? ""} />
 			{#if next}
@@ -82,7 +82,7 @@
 			method="POST"
 			action="?/password"
 			class="flex flex-col gap-5"
-			use:enhance={clearPasswordsOnFailure}
+			{@attach enhance(clearPasswordsOnFailure)}
 		>
 			{#if next}
 				<input type="hidden" name="next" value={next} />
