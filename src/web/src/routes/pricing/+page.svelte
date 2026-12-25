@@ -99,8 +99,9 @@
 			<div class="grid grid-cols-[1fr_35%] items-start gap-x-3 sm:gap-x-6">
 				<span
 					class="justify-self-start rounded-md bg-coral-100 px-2.5 py-1 text-xs font-bold tracking-wide text-coral-700 uppercase"
-					>{monthly}</span
 				>
+					{monthly}
+				</span>
 				<h2
 					class="mt-4 text-3xl leading-tight font-semibold tracking-tight sm:text-4xl lg:text-3xl xl:text-4xl"
 				>
@@ -162,8 +163,9 @@
 				<div class="flex flex-col items-start">
 					<span
 						class="rounded-md bg-sand-100 px-2.5 py-1 text-xs font-bold tracking-wide text-sand-800 uppercase"
-						>{option.risk}</span
 					>
+						{option.risk}
+					</span>
 					<h2
 						class="mt-5 text-3xl leading-tight font-semibold tracking-tight sm:mt-9 lg:text-[1.65rem] xl:text-[2rem]"
 					>
@@ -217,9 +219,7 @@
 					{#each options as option, i (option)}
 						<th
 							scope="col"
-							class="px-4 py-5 lg:px-6"
-							class:rounded-t-2xl={i === 0}
-							class:bg-peach-100={i === 0}
+							class={["px-4 py-5 lg:px-6", { "rounded-t-2xl": i === 0, "bg-peach-100": i === 0 }]}
 						>
 							<span class="flex items-center gap-2">
 								{#if i === 0}<Logo class="size-7 shrink-0" />{/if}
@@ -235,8 +235,9 @@
 						<th
 							scope="row"
 							class="py-4 pr-3 font-semibold text-sand-950 max-md:block max-md:text-xl md:py-6"
-							>{topic}</th
 						>
+							{topic}
+						</th>
 						{#each values as value, i (options[i])}
 							<td
 								class="px-4 py-3 leading-relaxed text-pretty max-md:block max-md:rounded-xl md:py-6 lg:px-6 {i ===
@@ -245,10 +246,14 @@
 									: ''}"
 							>
 								<span
-									class="mb-1 block text-sm font-semibold md:hidden"
-									class:text-coral-700={i === 0}
-									aria-hidden="true">{options[i]}</span
+									class={[
+										"mb-1 block text-sm font-semibold md:hidden",
+										{ "text-coral-700": i === 0 },
+									]}
+									aria-hidden="true"
 								>
+									{options[i]}
+								</span>
 								{value}
 							</td>
 						{/each}

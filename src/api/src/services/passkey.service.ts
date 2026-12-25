@@ -4,7 +4,6 @@ import {
   verifyAuthenticationResponse,
   verifyRegistrationResponse,
   type AuthenticationResponseJSON,
-  type AuthenticatorTransportFuture,
   type RegistrationResponseJSON,
 } from "@simplewebauthn/server";
 import { isoBase64URL } from "@simplewebauthn/server/helpers";
@@ -199,7 +198,7 @@ export function createPasskeyService(env: Env) {
           id: stored.credentialId,
           publicKey,
           counter: stored.counter,
-          transports: asTransports(stored.transports) as AuthenticatorTransportFuture[] | undefined,
+          transports: asTransports(stored.transports),
         },
         requireUserVerification: isMfaRequired(user, env),
       }).catch(rejectChallenge);

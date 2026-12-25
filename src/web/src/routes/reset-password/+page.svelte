@@ -30,7 +30,7 @@
 		<noscript>
 			<FormStatus type="error" class="mb-5">{m.link_token_noscript_code()}</FormStatus>
 		</noscript>
-		<form method="POST" class="flex flex-col gap-5" use:enhance={clearPasswordsOnFailure}>
+		<form method="POST" class="flex flex-col gap-5" {@attach enhance(clearPasswordsOnFailure)}>
 			{#if form?.resetError}
 				<FormStatus type="error">
 					{#if form.resetError === "password"}

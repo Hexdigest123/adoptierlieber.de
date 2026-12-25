@@ -77,7 +77,7 @@
 
 	function openProfile(animal: PublicAnimal) {
 		if (onfocus) onfocus(animal);
-		else void goto(resolve(`/app/animals/${animal.id}`));
+		else void goto(resolve("/app/animals/[id]", { id: animal.id }));
 	}
 
 	function reducedMotion(): boolean {
@@ -305,8 +305,8 @@
 		<p id="app-deck-hint" class="sr-only">{m.showcase_keyboard_hint()}</p>
 
 		{#each animals.slice(0, 3) as animal, position (animal.id)}
-			{@const bond = bondedNames(animal.bonded_partners, animal.bonded_partner)}
-			{@const needs = needTraits(animal.traits, animal.age_months, animal.age_unknown)}
+			{const bond = $derived(bondedNames(animal.bonded_partners, animal.bonded_partner))}
+			{const needs = $derived(needTraits(animal.traits, animal.age_months, animal.age_unknown))}
 			<div
 				class="absolute inset-0 overflow-hidden rounded-3xl border border-sand-200 bg-white shadow-lg select-none {position ===
 					0 && !fling
@@ -336,9 +336,9 @@
 				</div>
 				<div class="flex flex-col gap-1.5 p-6">
 					<p class="text-3xl font-bold text-sand-950">
-						{animal.name}<span class="text-xl font-medium text-sand-600"
-							>, {ageLabel(animal.age_months, animal.age_unknown)}</span
-						>
+						{animal.name}<span class="text-xl font-medium text-sand-600">
+							, {ageLabel(animal.age_months, animal.age_unknown)}
+						</span>
 					</p>
 					<p class="text-base font-medium text-coral-700">
 						{metaLine(
@@ -373,15 +373,19 @@
 						style="opacity: {fling === 'right'
 							? 1
 							: Math.min(Math.max(offsetX / SWIPE_THRESHOLD, 0), 1)}; transform: rotate(-14deg);"
-						aria-hidden="true">{m.showcase_look()}</span
+						aria-hidden="true"
 					>
+						{m.showcase_look()}
+					</span>
 					<span
 						class="absolute top-5 right-5 rounded-lg border-4 border-coral-600 px-3 py-1 text-2xl font-black tracking-widest text-coral-700 uppercase"
 						style="opacity: {fling === 'left'
 							? 1
 							: Math.min(Math.max(-offsetX / SWIPE_THRESHOLD, 0), 1)}; transform: rotate(14deg);"
-						aria-hidden="true">{m.showcase_next()}</span
+						aria-hidden="true"
 					>
+						{m.showcase_next()}
+					</span>
 				{/if}
 			</div>
 		{/each}
@@ -406,21 +410,21 @@
 					<div class="flex flex-wrap justify-center gap-2">
 						<Button variant="outline" size="sm" onclick={onwiden}>{m.app_widen_range()}</Button>
 						<Button variant="ghost" size="sm" onclick={onclear}>{m.app_clear_species()}</Button>
-						<Button href={resolve("/app/search")} variant="ghost" size="sm"
-							>{m.app_open_search()}</Button
-						>
+						<Button href={resolve("/app/search")} variant="ghost" size="sm">
+							{m.app_open_search()}
+						</Button>
 					</div>
 				{:else}
 					<p class="text-xl font-bold text-sand-900">{m.app_empty_caught_up_title()}</p>
 					<p class="text-sm text-sand-700">{m.app_empty_caught_up_text()}</p>
 					<div class="flex flex-wrap justify-center gap-2">
 						<Button variant="outline" size="sm" onclick={onwiden}>{m.app_widen_range()}</Button>
-						<Button variant="ghost" size="sm" onclick={onresetseen}
-							>{m.app_empty_reset_seen()}</Button
-						>
-						<Button href={resolve("/app/likes")} variant="ghost" size="sm"
-							>{m.app_open_saved()}</Button
-						>
+						<Button variant="ghost" size="sm" onclick={onresetseen}>
+							{m.app_empty_reset_seen()}
+						</Button>
+						<Button href={resolve("/app/likes")} variant="ghost" size="sm">
+							{m.app_open_saved()}
+						</Button>
 					</div>
 				{/if}
 			</div>

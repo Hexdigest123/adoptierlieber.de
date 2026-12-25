@@ -1,4 +1,4 @@
-import type { AuthenticatorTransportFuture } from "@simplewebauthn/server";
+import type { AuthenticatorTransport } from "@simplewebauthn/server";
 import { siteUrl } from "./email-templates";
 
 export function relyingParty() {
@@ -19,7 +19,7 @@ export function relyingParty() {
 
 export function asTransports(
   value: string[] | null | undefined,
-): AuthenticatorTransportFuture[] | undefined {
+): AuthenticatorTransport[] | undefined {
   if (!value || value.length === 0) return undefined;
-  return value as AuthenticatorTransportFuture[];
+  return value as AuthenticatorTransport[];
 }

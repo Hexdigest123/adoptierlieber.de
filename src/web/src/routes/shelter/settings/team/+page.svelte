@@ -51,12 +51,12 @@
 			</span>
 			{#if data.isOwner && !data.readonly && member.user_id !== data.selfId}
 				{#if member.role === 2}
-					<form method="POST" action="?/transfer" use:enhance>
+					<form method="POST" action="?/transfer" {@attach enhance()}>
 						<input type="hidden" name="user_id" value={member.user_id} />
 						<Button type="submit" variant="ghost" size="sm">{m.shelter_team_promote()}</Button>
 					</form>
 				{/if}
-				<form method="POST" action="?/remove" use:enhance>
+				<form method="POST" action="?/remove" {@attach enhance()}>
 					<input type="hidden" name="user_id" value={member.user_id} />
 					<Button
 						type="submit"
@@ -92,7 +92,7 @@
 {/if}
 
 {#if !locked}
-	<form method="POST" action="?/invite" use:enhance class="mt-8 flex flex-col gap-3">
+	<form method="POST" action="?/invite" {@attach enhance()} class="mt-8 flex flex-col gap-3">
 		<h2 class="text-lg font-bold text-sand-950">{m.shelter_team_invite()}</h2>
 		<Input
 			id="invite-email"

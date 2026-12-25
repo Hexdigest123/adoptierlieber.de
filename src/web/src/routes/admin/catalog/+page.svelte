@@ -97,7 +97,7 @@
 				verified: String(next.get("verified") ?? "") || undefined,
 				species: String(next.get("species") ?? "") || undefined,
 			}),
-			{ keepFocus: true, noScroll: true },
+			{ reset: false },
 		);
 	}
 
@@ -168,7 +168,7 @@
 	>
 		{#each list.items as item ((item as { id: string }).id)}
 			{#if data.type === "users"}
-				{@const row = item as AdminUserCard}
+				{const row = $derived(item as AdminUserCard)}
 				<a
 					href={resolve("/admin/catalog/users/[id]", { id: row.id })}
 					class="block rounded-2xl focus-ring"
@@ -194,10 +194,10 @@
 					</Card>
 				</a>
 			{:else if data.type === "shelters"}
-				{@const row = item as AdminShelterCard}
+				{const row = $derived(item as AdminShelterCard)}
 				<AdminShelterCardView shelter={row} />
 			{:else}
-				{@const row = item as AdminAnimalCard}
+				{const row = $derived(item as AdminAnimalCard)}
 				<AdminAnimalCardView animal={row} />
 			{/if}
 		{/each}

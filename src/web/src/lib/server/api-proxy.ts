@@ -1,5 +1,5 @@
-import { dev } from "$app/environment";
-import { env } from "$env/dynamic/private";
+import { dev } from "$app/env";
+import { PROXY_SECRET } from "$app/env/private";
 
 /** Proves to the API that X-Forwarded-For came from this worker (API rate-limit.ts). */
 export const PROXY_SECRET_HEADER = "x-proxy-secret";
@@ -20,12 +20,11 @@ export function clientAddress(getClientAddress: () => string): string | null {
  * production, repo-root .env in dev) on a request bound for the API.
  */
 export function stampApiHeaders(headers: Headers, ip: string | null) {
-	const secret = env.PROXY_SECRET;
 	headers.delete(PROXY_SECRET_HEADER);
 	headers.delete("x-forwarded-for");
 	if (ip) headers.set("x-forwarded-for", ip);
-	if (secret) {
-		headers.set(PROXY_SECRET_HEADER, secret);
+	if (PROXY_SECRET) {
+		headers.set(PROXY_SECRET_HEADER, PROXY_SECRET);
 	} else if (!dev && !warnedNoSecret) {
 		warnedNoSecret = true;
 		console.warn(

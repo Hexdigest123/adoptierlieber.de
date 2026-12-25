@@ -49,7 +49,7 @@
 	{:else if ready && !token}
 		<FormStatus type="error" class="mt-4">{m.profile_delete_missing_token()}</FormStatus>
 	{:else if token}
-		<form method="POST" class="mt-6 flex flex-col gap-5" use:enhance>
+		<form method="POST" class="mt-6 flex flex-col gap-5" {@attach enhance()}>
 			<input type="hidden" name="deletionToken" value={token} />
 			<Button type="submit" variant="outline" fullWidth>{m.profile_delete_confirm()}</Button>
 		</form>

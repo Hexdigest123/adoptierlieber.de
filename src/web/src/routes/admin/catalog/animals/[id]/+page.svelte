@@ -42,8 +42,8 @@
 			<div>
 				<p class="text-xl font-bold text-sand-950">
 					{animal.name}<span class="text-sm font-medium text-sand-600">
-						, {ageLabel(animal.age_months, animal.age_unknown)}</span
-					>
+						, {ageLabel(animal.age_months, animal.age_unknown)}
+					</span>
 				</p>
 				<p class="text-sm text-sand-700">
 					{speciesLabel(animal.species)}{animal.sex ? ` ${animal.sex}` : ""}

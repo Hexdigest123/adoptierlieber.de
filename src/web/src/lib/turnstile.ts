@@ -1,4 +1,4 @@
-import { env } from "$env/dynamic/public";
+import { PUBLIC_TURNSTILE_SITE_KEY } from "$app/env/public";
 
 /** The explicit-render API the Cloudflare script puts on window.turnstile. */
 export type TurnstileApi = {
@@ -33,7 +33,7 @@ export const TURNSTILE_FIELD = "cf-turnstile-response";
 
 /** No site key, no widget: the forms work as before and the API skips the check. */
 export function turnstileSiteKey(): string {
-	return env.PUBLIC_TURNSTILE_SITE_KEY?.trim() ?? "";
+	return PUBLIC_TURNSTILE_SITE_KEY?.trim() ?? "";
 }
 
 let loading: Promise<TurnstileApi> | null = null;

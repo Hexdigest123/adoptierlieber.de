@@ -73,7 +73,7 @@
 			role="dialog"
 			aria-modal="true"
 			aria-labelledby="filters-title"
-			use:dialog={() => (open = false)}
+			{@attach dialog(() => (open = false))}
 		>
 			<h2 id="filters-title" class="text-lg font-bold text-sand-950">{m.app_filters_title()}</h2>
 

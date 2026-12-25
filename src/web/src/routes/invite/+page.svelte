@@ -75,7 +75,7 @@
 		{#if form?.inviteError === "generic"}
 			<FormStatus type="error" class="mb-4">{m.admin_error_generic()}</FormStatus>
 		{/if}
-		<form method="POST" action="?/accept" class="flex flex-col gap-4" use:enhance>
+		<form method="POST" action="?/accept" class="flex flex-col gap-4" {@attach enhance()}>
 			<input type="hidden" name="token" value={token} />
 			<p class="text-sm text-sand-700">{invite.email}</p>
 			<Button type="submit" fullWidth>{m.invite_accept()}</Button>
@@ -86,7 +86,7 @@
 		{#if form?.inviteError === "generic"}
 			<FormStatus type="error" class="mb-4">{m.admin_error_generic()}</FormStatus>
 		{/if}
-		<form method="POST" action="?/accept" class="flex flex-col gap-4" use:enhance>
+		<form method="POST" action="?/accept" class="flex flex-col gap-4" {@attach enhance()}>
 			<input type="hidden" name="token" value={token} />
 			<Input id="invite-email" label={m.invite_email()} value={invite.email} disabled />
 			<Input id="invite-name" name="name" label={m.auth_name()} required autocomplete="name" />

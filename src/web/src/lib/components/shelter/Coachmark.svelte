@@ -100,9 +100,9 @@
 		<p class="mt-1 text-sm leading-relaxed text-sand-800">{label(open.id)}</p>
 		<div class="mt-3 flex flex-wrap gap-2">
 			<Button href={open.href} size="sm">{m.shelter_coach_cta()}</Button>
-			<Button variant="ghost" size="sm" disabled={saving} onclick={later}
-				>{m.shelter_coach_later()}</Button
-			>
+			<Button variant="ghost" size="sm" disabled={saving} onclick={later}>
+				{m.shelter_coach_later()}
+			</Button>
 		</div>
 		<button
 			type="button"

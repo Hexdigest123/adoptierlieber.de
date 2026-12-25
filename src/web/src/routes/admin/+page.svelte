@@ -136,9 +136,9 @@
 							{actionLabel[row.action] ? actionLabel[row.action]() : row.action}
 						</span>
 						<span class="text-sm text-sand-600">{row.target_label}</span>
-						<span class="ml-auto text-xs text-sand-500 tabular-nums"
-							>{formatDate(row.created_at)}</span
-						>
+						<span class="ml-auto text-xs text-sand-500 tabular-nums">
+							{formatDate(row.created_at)}
+						</span>
 					</div>
 				</li>
 			{/each}

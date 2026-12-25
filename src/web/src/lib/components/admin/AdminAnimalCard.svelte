@@ -39,8 +39,8 @@
 			<div class="flex items-start justify-between gap-2">
 				<p class="text-2xl font-bold text-sand-950">
 					{animal.name}<span class="text-lg font-medium text-sand-600">
-						, {ageLabel(animal.age_months, animal.age_unknown)}</span
-					>
+						, {ageLabel(animal.age_months, animal.age_unknown)}
+					</span>
 				</p>
 				<StatusPill status={animal.status} />
 			</div>
