@@ -31,12 +31,14 @@
 		<Button
 			href="{resolve('/login')}{data.next ? `?next=${encodeURIComponent(data.next)}` : ''}"
 			fullWidth
-			class="mt-6">{m.auth_login_submit()}</Button
+			class="mt-6"
 		>
+			{m.auth_login_submit()}
+		</Button>
 	</AuthCard>
 {:else if autoVerify}
 	<AuthCard title={m.auth_verify_title()} subtitle={m.auth_verify_working()}>
-		<form method="POST" class="flex flex-col gap-5" bind:this={autoForm} use:enhance>
+		<form method="POST" class="flex flex-col gap-5" bind:this={autoForm} {@attach enhance()}>
 			<input type="hidden" name="email" value={data.email} />
 			<input type="hidden" name="token" value={token} />
 			<Button type="submit" fullWidth>{m.auth_verify_submit()}</Button>
@@ -47,7 +49,7 @@
 		<noscript>
 			<FormStatus type="error" class="mb-5">{m.link_token_noscript_code()}</FormStatus>
 		</noscript>
-		<form method="POST" class="flex flex-col gap-5" use:enhance>
+		<form method="POST" class="flex flex-col gap-5" {@attach enhance()}>
 			{#if form?.verifyError}
 				<FormStatus type="error">{m.error_generic()}</FormStatus>
 			{/if}

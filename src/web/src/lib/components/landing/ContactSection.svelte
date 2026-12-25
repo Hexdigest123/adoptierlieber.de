@@ -55,8 +55,9 @@
 				<a
 					href={resolve("/pricing")}
 					class="font-semibold text-coral-700 underline underline-offset-4 focus-ring hover:text-coral-800"
-					>{m.pricing_link()}</a
 				>
+					{m.pricing_link()}
+				</a>
 			</p>
 			<a
 				href="mailto:{m.legal_email()}"
@@ -88,14 +89,14 @@
 					method="POST"
 					action="?/contact#contact"
 					class="flex flex-col gap-5"
-					use:enhance={() => {
+					{@attach enhance(() => {
 						return async ({ result, update }) => {
 							dismissed = false;
 							await update({ reset: result.type === "success" });
 							// Tokens are single-use; a retry needs a fresh one.
 							if (result.type === "failure" || result.type === "error") captcha?.reset();
 						};
-					}}
+					})}
 				>
 					<Input
 						id="contact-name"
@@ -140,8 +141,9 @@
 						<a
 							href={resolve("/datenschutz")}
 							class="inline-flex min-h-11 items-center font-semibold text-coral-700 underline underline-offset-2 focus-ring hover:text-coral-800"
-							>{m.contact_privacy_link_text()}</a
-						>.
+						>
+							{m.contact_privacy_link_text()}
+						</a>.
 					</Checkbox>
 
 					<Turnstile action="contact" bind:this={captcha} bind:token={captchaToken} />

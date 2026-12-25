@@ -131,7 +131,7 @@
 		}}
 		onfocus={(animal) => {
 			if (window.matchMedia("(min-width: 1024px)").matches) focused = animal;
-			else void goto(resolve(`/app/animals/${animal.id}`));
+			else void goto(resolve("/app/animals/[id]", { id: animal.id }));
 		}}
 	/>
 	{#if focused}

@@ -1,12 +1,15 @@
 # Installation
 
-The project is a Bun monorepo (API + Web). Prerequisite: [Bun](https://bun.com) – a fast all-in-one JavaScript runtime.
+The API and web app share a [Bun](https://bun.com) workspace. Use Bun 1.5 or newer for the v3 lockfile and scoped overrides, and Node.js 22.19+ (22.x), 24.x or 26.x for the build tools.
 
 ## Install dependencies
 
 ```bash
-bun install
+bun install --frozen-lockfile
+bun audit
 ```
+
+`bun audit` includes development tools and the web framework. The root overrides select patched versions of esbuild for Drizzle's legacy loader and postcss-selector-parser for Tailwind Typography. The web workspace uses TypeScript 6 because `typescript-eslint` still requires its compiler API; the API uses TypeScript 7.
 
 ## Configure
 
@@ -31,6 +34,7 @@ bun run dev
 ```bash
 bun run check           # Type check (API and web)
 bun run lint            # Formatting (API and web) and ESLint (web)
+bun run --filter @adoptierlieber/web test  # Run web unit tests
 bun run format          # Format API and web with Prettier
 bun run deploy          # Deploy API and web
 bun run deploy:staging  # Deploy to staging
@@ -39,3 +43,9 @@ bun run db:migrate      # Apply migrations (production)
 bun run db:migrate:staging  # Apply migrations (staging)
 bun run db:migrate:local    # Apply migrations (local D1)
 ```
+
+## Deployment
+
+The API uses Wrangler (`src/api/wrangler.jsonc`). The web app uses the Cloudflare CLI (`src/web/cloudflare.config.ts`); the SvelteKit adapter writes the deployment bundle to `src/web/.cloudflare/output`. The staging script builds with `--mode staging` to select the staging domain, API URL and basic authentication.
+
+For interactive deployment, authenticate with both `wrangler login` and `cf auth login` using the installed CLIs. CI can supply `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` to both. Store secrets on the appropriate Workers as described in `.env.example`. The staging web deployment requires `BASIC_AUTH_PASSWORD`; for a local preview of a staging build, set it in `src/web/.dev.vars.staging`.

@@ -28,7 +28,7 @@
 	afterNavigate(close);
 </script>
 
-<div class="relative" use:dismissable={close}>
+<div class="relative" {@attach dismissable(close)}>
 	<button
 		type="button"
 		class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full focus-ring"

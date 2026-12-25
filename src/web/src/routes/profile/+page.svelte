@@ -53,7 +53,12 @@
 					return;
 				}
 				// Replaces a pending "search unavailable" result with the saved state.
-				await applyAction({ type: "success", status: 200, data: { homeSuccess: true } });
+				await applyAction({
+					type: "success",
+					status: 200,
+					location: location.pathname + location.search,
+					data: { homeSuccess: true },
+				});
 				await invalidateAll();
 			},
 			() => {
@@ -84,7 +89,7 @@
 						method="POST"
 						action="?/avatar"
 						enctype="multipart/form-data"
-						use:enhance={() => {
+						{@attach enhance(() => {
 							return async ({ result, update }) => {
 								await update();
 								if (result.type === "success") {
@@ -92,12 +97,12 @@
 									await invalidateAll();
 								}
 							};
-						}}
+						})}
 					>
 						<label class="inline-flex">
-							<span class="sr-only"
-								>{hasAvatar ? m.profile_avatar_replace() : m.profile_avatar_upload()}</span
-							>
+							<span class="sr-only">
+								{hasAvatar ? m.profile_avatar_replace() : m.profile_avatar_upload()}
+							</span>
 							<input
 								class="sr-only"
 								type="file"
@@ -120,12 +125,12 @@
 						<form
 							method="POST"
 							action="?/removeAvatar"
-							use:enhance={() => {
+							{@attach enhance(() => {
 								return async ({ update }) => {
 									await update();
 									await invalidateAll();
 								};
-							}}
+							})}
 						>
 							<Button type="submit" variant="ghost" size="sm">{m.profile_avatar_remove()}</Button>
 						</form>
@@ -138,12 +143,12 @@
 				method="POST"
 				action="?/profile"
 				class="flex flex-col gap-5"
-				use:enhance={() => {
+				{@attach enhance(() => {
 					return async ({ update }) => {
 						await update({ reset: false });
 						await invalidateAll();
 					};
-				}}
+				})}
 			>
 				{#if form?.profileSuccess}
 					<FormStatus type="success">{m.profile_saved()}</FormStatus>
@@ -223,7 +228,7 @@
 						{form.homeError === "generic" ? m.error_generic() : m.app_location_none()}
 					</FormStatus>
 				{/if}
-				<form method="POST" action="?/home" class="flex flex-col gap-3" use:enhance>
+				<form method="POST" action="?/home" class="flex flex-col gap-3" {@attach enhance()}>
 					<Input
 						id="profile-home"
 						name="home_query"
@@ -236,22 +241,22 @@
 				{#if form?.homeUnavailable}
 					<div class="flex flex-col gap-3 rounded-2xl border border-sand-200 bg-sand-50 p-4">
 						<p class="text-sm text-sand-800" role="status">{m.app_profile_home_unavailable()}</p>
-						<form method="POST" action="?/homeTyped" use:enhance>
+						<form method="POST" action="?/homeTyped" {@attach enhance()}>
 							<input type="hidden" name="home_query" value={form.homeQuery} />
-							<Button type="submit" variant="outline" fullWidth
-								>{m.app_location_save_anyway()}</Button
-							>
+							<Button type="submit" variant="outline" fullWidth>
+								{m.app_location_save_anyway()}
+							</Button>
 						</form>
 					</div>
 				{/if}
-				<Button type="button" variant="ghost" fullWidth onclick={useGps}
-					>{m.app_profile_gps()}</Button
-				>
+				<Button type="button" variant="ghost" fullWidth onclick={useGps}>
+					{m.app_profile_gps()}
+				</Button>
 				{#if gpsFail}
 					<p class="text-sm text-coral-700">{m.app_location_gps_fail()}</p>
 				{/if}
 				{#if data.user.home_label || data.user.home_lat}
-					<form method="POST" action="?/homeClear" use:enhance>
+					<form method="POST" action="?/homeClear" {@attach enhance()}>
 						<Button type="submit" variant="ghost" fullWidth>{m.app_profile_home_clear()}</Button>
 					</form>
 				{/if}
@@ -273,7 +278,7 @@
 				method="POST"
 				action="?/password"
 				class="flex flex-col gap-5"
-				use:enhance={clearPasswordsOnFailure}
+				{@attach enhance(clearPasswordsOnFailure)}
 			>
 				{#if form?.passwordSuccess}
 					<FormStatus type="success">{m.profile_password_saved()}</FormStatus>
@@ -333,7 +338,7 @@
 				{:else if form?.tasteError}
 					<FormStatus type="error">{m.error_generic()}</FormStatus>
 				{/if}
-				<form method="POST" action="?/resetTaste" use:enhance>
+				<form method="POST" action="?/resetTaste" {@attach enhance()}>
 					<Button type="submit" variant="ghost" fullWidth>{m.app_profile_taste_reset_cta()}</Button>
 				</form>
 			</section>
@@ -350,7 +355,7 @@
 				{:else if form?.seenError}
 					<FormStatus type="error">{m.error_generic()}</FormStatus>
 				{/if}
-				<form method="POST" action="?/resetSeen" use:enhance>
+				<form method="POST" action="?/resetSeen" {@attach enhance()}>
 					<Button type="submit" variant="ghost" fullWidth>{m.app_profile_seen_reset_cta()}</Button>
 				</form>
 			</section>
@@ -371,11 +376,11 @@
 						method="POST"
 						action="?/confirmDeletion"
 						class="flex flex-col gap-5"
-						use:enhance={() => {
+						{@attach enhance(() => {
 							return async ({ update }) => {
 								await update();
 							};
-						}}
+						})}
 					>
 						{#if form?.deleteError}
 							<FormStatus type="error">
@@ -408,11 +413,11 @@
 						method="POST"
 						action="?/requestDeletion"
 						class="flex flex-col gap-5"
-						use:enhance={() => {
+						{@attach enhance(() => {
 							return async ({ update }) => {
 								await update();
 							};
-						}}
+						})}
 					>
 						{#if form?.deleteError}
 							<FormStatus type="error">

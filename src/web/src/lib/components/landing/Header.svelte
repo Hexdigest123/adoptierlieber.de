@@ -57,7 +57,7 @@
 	class="sticky top-0 z-40 bg-peach-50/95 backdrop-blur-md transition-shadow {scrolled
 		? 'shadow-sm'
 		: ''}"
-	use:dismissable={closeMenu}
+	{@attach dismissable(closeMenu)}
 >
 	<div
 		class="relative mx-auto flex h-17 max-w-7xl items-center justify-between gap-3 px-5 sm:h-21 sm:px-8 lg:px-12"

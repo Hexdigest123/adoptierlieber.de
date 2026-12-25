@@ -218,7 +218,7 @@
 			role="dialog"
 			aria-modal="true"
 			aria-labelledby="loc-title"
-			use:dialog={dismiss}
+			{@attach dialog(dismiss)}
 		>
 			<h2 id="loc-title" class="text-xl font-bold text-sand-950">{m.app_location_title()}</h2>
 			<p class="mt-2 text-sm text-sand-700">{m.app_location_text()}</p>
@@ -248,8 +248,10 @@
 						fullWidth
 						loading={savingTyped}
 						disabled={!query.trim()}
-						onclick={() => void saveTyped()}>{m.app_location_save_anyway()}</Button
+						onclick={() => void saveTyped()}
 					>
+						{m.app_location_save_anyway()}
+					</Button>
 				</div>
 			{:else if error}
 				<p class="mt-3 text-sm text-coral-700">{error}</p>
@@ -278,9 +280,9 @@
 				{#if gpsFail}
 					<p class="text-sm text-coral-700">{m.app_location_gps_fail()}</p>
 				{/if}
-				<Button variant="ghost" fullWidth onclick={() => void skip()}
-					>{m.app_location_skip()}</Button
-				>
+				<Button variant="ghost" fullWidth onclick={() => void skip()}>
+					{m.app_location_skip()}
+				</Button>
 			</div>
 		</div>
 	</div>

@@ -44,7 +44,7 @@
 			// Kept for after login; read back (and cleared) when the visitor returns.
 			if (token) stashLinkToken(STASH_KEY, token);
 			await goto(resolve(`/login?next=${encodeURIComponent(resolve("/shelter/invite"))}`), {
-				replaceState: true,
+				replace: true,
 			});
 			return;
 		}
@@ -78,7 +78,7 @@
 		{#if form?.error}
 			<FormStatus class="mt-4" type="error">{m.shelter_invite_error()}</FormStatus>
 		{/if}
-		<form method="POST" use:enhance class="mt-6">
+		<form method="POST" {@attach enhance()} class="mt-6">
 			<input type="hidden" name="token" value={token} />
 			<Button type="submit">{m.shelter_invite_accept()}</Button>
 		</form>

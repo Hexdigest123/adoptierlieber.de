@@ -69,11 +69,13 @@
 
 {#if rest.href}
 	<a class={classes} {...rest as LinkProps}>
-		{#if iconLeft}<span class="inline-flex shrink-0" aria-hidden="true">{@render iconLeft()}</span
-			>{/if}
+		{#if iconLeft}<span class="inline-flex shrink-0" aria-hidden="true">
+				{@render iconLeft()}
+			</span>{/if}
 		{@render children()}
-		{#if iconRight}<span class="inline-flex shrink-0" aria-hidden="true">{@render iconRight()}</span
-			>{/if}
+		{#if iconRight}<span class="inline-flex shrink-0" aria-hidden="true">
+				{@render iconRight()}
+			</span>{/if}
 	</a>
 {:else}
 	<button

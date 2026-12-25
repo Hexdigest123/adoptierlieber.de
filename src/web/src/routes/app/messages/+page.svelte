@@ -24,7 +24,7 @@
 			{#each data.threads as thread (thread.id)}
 				<li>
 					<a
-						href={resolve(`/app/messages/${thread.id}`)}
+						href={resolve("/app/messages/[id]", { id: thread.id })}
 						class="flex items-center gap-3 rounded-xl border border-sand-200 bg-white px-3 py-3 focus-ring hover:bg-peach-50"
 					>
 						{#if thread.animal_photo}

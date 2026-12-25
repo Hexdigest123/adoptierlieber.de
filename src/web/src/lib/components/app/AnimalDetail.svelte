@@ -229,8 +229,8 @@
 				<h1 class="text-3xl font-black text-sand-950">
 					{animal.name}
 					<span class="text-lg font-medium text-sand-600">
-						{ageLabel(animal.age_months, animal.age_unknown)}</span
-					>
+						{ageLabel(animal.age_months, animal.age_unknown)}
+					</span>
 				</h1>
 				<p class="text-base font-medium text-coral-700">
 					{metaLine(speciesLabel(animal.species), sexLabel(animal.sex), animal.breed)}
@@ -248,8 +248,10 @@
 							{:else}
 								<a
 									class="underline decoration-sand-400 underline-offset-2"
-									href={partnerHref(partner.id)}>{partner.name}</a
+									href={partnerHref(partner.id)}
 								>
+									{partner.name}
+								</a>
 							{/if}
 						{/each}
 					</p>

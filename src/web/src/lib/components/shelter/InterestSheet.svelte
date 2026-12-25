@@ -82,7 +82,7 @@
 			role="dialog"
 			aria-modal="true"
 			aria-labelledby="interest-title"
-			use:dialog={close}
+			{@attach dialog(close)}
 		>
 			{#if sentId}
 				<h2 id="interest-title" class="text-xl font-bold text-sand-950">
@@ -90,7 +90,9 @@
 				</h2>
 				<p class="mt-2 text-sm text-sand-700">{m.shelter_interest_sent_text()}</p>
 				<div class="mt-4 flex flex-wrap gap-2">
-					<Button href={resolve(`/app/messages/${sentId}`)}>{m.shelter_interest_open()}</Button>
+					<Button href={resolve("/app/messages/[id]", { id: sentId })}>
+						{m.shelter_interest_open()}
+					</Button>
 					<Button variant="ghost" onclick={close}>{m.dialog_close()}</Button>
 				</div>
 			{:else if context.thread_id}
@@ -99,9 +101,9 @@
 				</h2>
 				<p class="mt-2 text-sm text-sand-700">{m.shelter_interest_existing()}</p>
 				<div class="mt-4 flex flex-wrap gap-2">
-					<Button href={resolve(`/app/messages/${context.thread_id}`)}
-						>{m.shelter_interest_open()}</Button
-					>
+					<Button href={resolve("/app/messages/[id]", { id: context.thread_id })}>
+						{m.shelter_interest_open()}
+					</Button>
 					<Button variant="ghost" onclick={close}>{m.dialog_close()}</Button>
 				</div>
 			{:else}
@@ -209,9 +211,9 @@
 
 					<div class="flex flex-wrap gap-2">
 						<Button type="submit" loading={saving}>{m.shelter_interest_submit()}</Button>
-						<Button type="button" variant="ghost" onclick={close}
-							>{m.shelter_interest_cancel()}</Button
-						>
+						<Button type="button" variant="ghost" onclick={close}>
+							{m.shelter_interest_cancel()}
+						</Button>
 					</div>
 				</form>
 			{/if}

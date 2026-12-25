@@ -117,7 +117,7 @@
 			role="dialog"
 			aria-modal="true"
 			aria-labelledby="review-title"
-			use:dialog={close}
+			{@attach dialog(close)}
 		>
 			<h2 id="review-title" class="text-lg font-bold text-sand-950">{m.reviews_form_title()}</h2>
 			<p class="mt-1 text-sm text-sand-700">{m.reviews_form_subtitle()}</p>
@@ -126,8 +126,9 @@
 				<FormStatus type="error" class="mt-4">{m.reviews_form_login()}</FormStatus>
 				<div class="mt-4 flex flex-col gap-2">
 					<Button href={loginHref} fullWidth>{m.header_login()}</Button>
-					<Button type="button" variant="ghost" fullWidth onclick={close}>{m.dialog_close()}</Button
-					>
+					<Button type="button" variant="ghost" fullWidth onclick={close}>
+						{m.dialog_close()}
+					</Button>
 				</div>
 			{:else if success}
 				<FormStatus type="success" class="mt-4">{m.reviews_form_success()}</FormStatus>
@@ -194,8 +195,9 @@
 						<a
 							href={resolve("/datenschutz")}
 							class="inline-flex min-h-11 items-center font-semibold text-coral-700 underline underline-offset-2 focus-ring hover:text-coral-800"
-							>{m.contact_privacy_link_text()}</a
-						>.
+						>
+							{m.contact_privacy_link_text()}
+						</a>.
 					</Checkbox>
 
 					<div class="flex flex-col gap-2">

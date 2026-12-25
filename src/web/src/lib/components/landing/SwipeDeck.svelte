@@ -145,7 +145,7 @@
 		<p id="swipe-deck-hint" class="sr-only">{m.showcase_keyboard_hint()}</p>
 
 		{#each cards as animal, i (animal.id)}
-			{@const position = i - index}
+			{const position = $derived(i - index)}
 			{#if position >= 0 && position < 3}
 				<div
 					class="absolute inset-0 overflow-hidden rounded-3xl border border-sand-200 bg-white shadow-lg select-none {position ===
@@ -201,15 +201,19 @@
 							style="opacity: {fling === 'right'
 								? 1
 								: Math.min(Math.max(offsetX / SWIPE_THRESHOLD, 0), 1)}; transform: rotate(-14deg);"
-							aria-hidden="true">{m.showcase_look()}</span
+							aria-hidden="true"
 						>
+							{m.showcase_look()}
+						</span>
 						<span
 							class="absolute top-5 right-5 rounded-lg border-4 border-coral-600 px-3 py-1 text-2xl font-black tracking-widest text-coral-700 uppercase"
 							style="opacity: {fling === 'left'
 								? 1
 								: Math.min(Math.max(-offsetX / SWIPE_THRESHOLD, 0), 1)}; transform: rotate(14deg);"
-							aria-hidden="true">{m.showcase_next()}</span
+							aria-hidden="true"
 						>
+							{m.showcase_next()}
+						</span>
 					{/if}
 				</div>
 			{/if}

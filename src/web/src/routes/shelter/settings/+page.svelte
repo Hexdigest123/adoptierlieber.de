@@ -47,11 +47,11 @@
 	<form
 		method="POST"
 		class="mt-6 flex flex-col gap-4"
-		use:enhance={() => {
+		{@attach enhance(() => {
 			return async ({ update }) => {
 				await update({ reset: false });
 			};
-		}}
+		})}
 	>
 		<Input
 			id="org_name"
@@ -163,9 +163,9 @@
 					</span>
 				</label>
 				{#if shelter.has_logo}
-					<Button type="button" variant="ghost" size="sm" onclick={() => void changeLogo("DELETE")}
-						>{m.shelter_logo_remove()}</Button
-					>
+					<Button type="button" variant="ghost" size="sm" onclick={() => void changeLogo("DELETE")}>
+						{m.shelter_logo_remove()}
+					</Button>
 				{/if}
 				{#if logoError}
 					<FormStatus type="error">{m.error_invalid_input()}</FormStatus>
@@ -183,9 +183,9 @@
 			disabled={locked}
 		/>
 		{#if shelter.notify_last_error}
-			<FormStatus type="error"
-				>{m.shelter_notify_error({ error: shelter.notify_last_error })}</FormStatus
-			>
+			<FormStatus type="error">
+				{m.shelter_notify_error({ error: shelter.notify_last_error })}
+			</FormStatus>
 		{/if}
 		<p class="flex items-center gap-2 text-sm text-sand-600">
 			{m.shelter_verification()}: <StatusPill status={shelter.verification_status} />

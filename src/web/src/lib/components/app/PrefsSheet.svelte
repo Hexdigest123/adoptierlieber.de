@@ -119,7 +119,7 @@
 			role="dialog"
 			aria-modal="true"
 			aria-labelledby="prefs-title"
-			use:dialog={() => void persist(true)}
+			{@attach dialog(() => void persist(true))}
 		>
 			<h2 id="prefs-title" class="text-xl font-bold text-sand-950">{m.app_prefs_title()}</h2>
 			<p class="mt-2 text-sm text-sand-700">{m.app_prefs_text()}</p>
@@ -146,9 +146,9 @@
 				{:else}
 					<Button fullWidth onclick={() => void persist(false)}>{m.app_prefs_done()}</Button>
 				{/if}
-				<Button variant="ghost" fullWidth onclick={() => void persist(true)}
-					>{m.app_prefs_skip()}</Button
-				>
+				<Button variant="ghost" fullWidth onclick={() => void persist(true)}>
+					{m.app_prefs_skip()}
+				</Button>
 			</div>
 		</div>
 	</div>

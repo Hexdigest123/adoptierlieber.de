@@ -106,7 +106,7 @@
 			{@html qr}
 		</div>
 		<p class="font-mono text-xs break-all text-sand-800">{totpSecret}</p>
-		<form method="POST" action="?/confirmTotp" class="flex flex-col gap-3" use:enhance>
+		<form method="POST" action="?/confirmTotp" class="flex flex-col gap-3" {@attach enhance()}>
 			<input type="hidden" name="totpUri" value={totpUri} />
 			<input type="hidden" name="totpSecret" value={totpSecret} />
 			<Input
@@ -122,7 +122,7 @@
 			<Button type="submit" variant="secondary" fullWidth>{m.auth_totp_submit()}</Button>
 		</form>
 	{:else if !user.totp_enabled}
-		<form method="POST" action="?/startTotp" class="flex flex-col gap-3" use:enhance>
+		<form method="POST" action="?/startTotp" class="flex flex-col gap-3" {@attach enhance()}>
 			<Input
 				id="profile-totp-start-password"
 				name="currentPassword"
@@ -135,7 +135,7 @@
 			<Button type="submit" variant="secondary" fullWidth>{m.profile_mfa_totp_enable()}</Button>
 		</form>
 	{:else if !lastFactor}
-		<form method="POST" action="?/disableTotp" class="flex flex-col gap-3" use:enhance>
+		<form method="POST" action="?/disableTotp" class="flex flex-col gap-3" {@attach enhance()}>
 			<Input
 				id="profile-totp-password"
 				name="currentPassword"
@@ -168,7 +168,12 @@
 	<ul class="flex flex-col gap-3">
 		{#each passkeys as key (key.id)}
 			<li class="rounded-2xl border border-sand-200 p-4">
-				<form method="POST" action="?/renamePasskey" class="flex flex-col gap-3" use:enhance>
+				<form
+					method="POST"
+					action="?/renamePasskey"
+					class="flex flex-col gap-3"
+					{@attach enhance()}
+				>
 					<input type="hidden" name="id" value={key.id} />
 					<Input
 						id="passkey-name-{key.id}"
@@ -179,7 +184,12 @@
 					/>
 					<Button type="submit" variant="ghost" size="sm">{m.profile_mfa_passkey_rename()}</Button>
 				</form>
-				<form method="POST" action="?/removePasskey" class="mt-3 flex flex-col gap-3" use:enhance>
+				<form
+					method="POST"
+					action="?/removePasskey"
+					class="mt-3 flex flex-col gap-3"
+					{@attach enhance()}
+				>
 					<input type="hidden" name="id" value={key.id} />
 					<Input
 						id="passkey-pw-{key.id}"
@@ -230,12 +240,12 @@
 		method="POST"
 		action="?/addPasskey"
 		class="hidden"
-		use:enhance={() => {
+		{@attach enhance(() => {
 			return async ({ update }) => {
 				await update();
 				await invalidateAll();
 			};
-		}}
+		})}
 	>
 		<input type="hidden" name="name" value={newPasskeyName} />
 		<input type="hidden" name="attestation" value="" />

@@ -97,7 +97,7 @@
 					>
 						<div class="flex">
 							{#each shelters as shelter (shelter.id)}
-								{@const donationHref = safeHttpUrl(shelter.donation_url)}
+								{const donationHref = $derived(safeHttpUrl(shelter.donation_url))}
 								<article
 									class="max-w-full min-w-0 shrink-0 basis-full snap-center"
 									aria-roledescription="slide"

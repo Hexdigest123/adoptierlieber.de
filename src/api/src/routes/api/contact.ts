@@ -10,7 +10,7 @@ export const contact = new Hono<AppEnv>();
 
 /** Forward a contact request to the team inbox. */
 contact.post("/", rateLimitByIp("contact", 5, { failClosed: true }), async (c) => {
-  const input = await c.req.json();
+  const input = await c.req.json<Record<string, unknown>>();
   const data = contactSchema.parse(input);
   await requireTurnstile(c, input?.turnstileToken, "contact");
 

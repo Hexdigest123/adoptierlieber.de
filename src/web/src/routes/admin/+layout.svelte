@@ -111,7 +111,7 @@
 		</a>
 		<nav class="flex flex-1 flex-col gap-1 px-3 py-2" aria-label={m.header_admin()}>
 			{#each nav as item (item.href)}
-				{@const active = item.match(page.url.pathname)}
+				{const active = $derived(item.match(page.url.pathname))}
 				<a
 					href={resolve(item.href)}
 					class="flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-medium focus-ring {navClass(
@@ -176,7 +176,7 @@
 	>
 		<div class="grid grid-cols-4">
 			{#each mobilePrimary as item (item.href)}
-				{@const active = item.match(page.url.pathname)}
+				{const active = $derived(item.match(page.url.pathname))}
 				<a
 					href={resolve(item.href)}
 					aria-label={item.label()}
@@ -224,7 +224,7 @@
 				role="dialog"
 				aria-modal="true"
 				aria-label={m.admin_nav_more()}
-				use:dialog={() => (moreOpen = false)}
+				{@attach dialog(() => (moreOpen = false))}
 			>
 				<div class="mx-auto mb-3 h-1 w-10 rounded-full bg-sand-200"></div>
 				<div class="flex flex-col gap-1">

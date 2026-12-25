@@ -1,5 +1,4 @@
-import { rateLimiter, type ClientRateLimitInfo } from "hono-rate-limiter";
-import { WorkersKVStore } from "@hono-rate-limiter/cloudflare";
+import { rateLimiter, type ClientRateLimitInfo, type Store } from "hono-rate-limiter";
 import type { Context, MiddlewareHandler } from "hono";
 import { secretsEqual } from "../lib/hashing";
 import type { AppEnv } from "../types";
@@ -9,6 +8,7 @@ const limiters = new Map<string, MiddlewareHandler<AppEnv>>();
 /** Set by the web worker's /api proxy next to the X-Forwarded-For it stamps. */
 export const PROXY_SECRET_HEADER = "x-proxy-secret";
 
+const WINDOW_MS = 15 * 60 * 1000;
 // KV rejects expirations less than 60s away.
 const KV_MIN_TTL_MS = 60 * 1000;
 
@@ -35,20 +35,31 @@ export function clientIp(ctx: Context<AppEnv>): string {
   return forwarded || cfIp || "unknown";
 }
 
-/**
- * WorkersKVStore re-PUTs a bucket with expiration = resetTime. Within the last
- * 60s of a window KV rejects that ("Invalid expiration"). Keep the window but
- * let the KV entry outlive it by up to a minute; an expired bucket restarts.
- */
-class ClampedKVStore extends WorkersKVStore<AppEnv, string, {}> {
+class ClampedKVStore implements Store<AppEnv> {
+  constructor(
+    private readonly namespace: KVNamespace,
+    readonly prefix: string,
+  ) {}
+
+  async get(key: string) {
+    const stored = await this.namespace.get<{ totalHits: number; resetTime: string }>(
+      this.prefix + key,
+      "json",
+    );
+    if (stored) return { totalHits: stored.totalHits, resetTime: new Date(stored.resetTime) };
+  }
+
+  resetKey(key: string) {
+    return this.namespace.delete(this.prefix + key);
+  }
+
   async increment(key: string): Promise<ClientRateLimitInfo> {
     const now = Date.now();
     const stored = await this.get(key);
-    const storedReset = stored?.resetTime ? new Date(stored.resetTime) : null;
     const info =
-      stored && storedReset && storedReset.getTime() > now
-        ? { totalHits: stored.totalHits + 1, resetTime: storedReset }
-        : { totalHits: 1, resetTime: new Date(now + this.windowMs) };
+      stored && stored.resetTime.getTime() > now
+        ? { totalHits: stored.totalHits + 1, resetTime: stored.resetTime }
+        : { totalHits: 1, resetTime: new Date(now + WINDOW_MS) };
     await this.write(key, info, now);
     return info;
   }
@@ -56,17 +67,13 @@ class ClampedKVStore extends WorkersKVStore<AppEnv, string, {}> {
   async decrement(key: string): Promise<void> {
     const now = Date.now();
     const stored = await this.get(key);
-    if (!stored?.resetTime || new Date(stored.resetTime).getTime() <= now) return;
-    await this.write(
-      key,
-      { totalHits: stored.totalHits - 1, resetTime: new Date(stored.resetTime) },
-      now,
-    );
+    if (!stored || stored.resetTime.getTime() <= now) return;
+    await this.write(key, { totalHits: stored.totalHits - 1, resetTime: stored.resetTime }, now);
   }
 
   private async write(key: string, info: ClientRateLimitInfo, now: number) {
     const expiresAt = Math.max(info.resetTime?.getTime() ?? 0, now + KV_MIN_TTL_MS);
-    await this.namespace.put(this.prefixKey(key), JSON.stringify(info), {
+    await this.namespace.put(this.prefix + key, JSON.stringify(info), {
       expiration: Math.ceil(expiresAt / 1000),
     });
   }
@@ -121,15 +128,12 @@ export function rateLimitByIp(
     let middleware = limiters.get(name);
     if (!middleware) {
       middleware = rateLimiter<AppEnv, string, {}>({
-        windowMs: 15 * 60 * 1000,
+        windowMs: WINDOW_MS,
         limit,
         standardHeaders: "draft-6",
         message: { error: "too many requests" },
         keyGenerator: clientIp,
-        store: new ClampedKVStore({
-          namespace: c.env.RATE_LIMIT_KV,
-          prefix: `rl:${name}:`,
-        }),
+        store: new ClampedKVStore(c.env.RATE_LIMIT_KV, `rl:${name}:`),
       });
       limiters.set(name, middleware);
     }
@@ -148,15 +152,12 @@ export function rateLimitByUser(
     let middleware = limiters.get(key);
     if (!middleware) {
       middleware = rateLimiter<AppEnv, string, {}>({
-        windowMs: 15 * 60 * 1000,
+        windowMs: WINDOW_MS,
         limit,
         standardHeaders: "draft-6",
         message: { error: "too many requests" },
         keyGenerator: (ctx) => ctx.get("userId") || clientIp(ctx),
-        store: new ClampedKVStore({
-          namespace: c.env.RATE_LIMIT_KV,
-          prefix: `rl:${name}:`,
-        }),
+        store: new ClampedKVStore(c.env.RATE_LIMIT_KV, `rl:${name}:`),
       });
       limiters.set(key, middleware);
     }

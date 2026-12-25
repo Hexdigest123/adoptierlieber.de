@@ -9,7 +9,7 @@
 	import SupportWidget from "$lib/components/ui/SupportWidget.svelte";
 	import ReviewWidget from "$lib/components/ui/ReviewWidget.svelte";
 
-	import { dev } from "$app/environment";
+	import { dev } from "$app/env";
 	import { afterNavigate } from "$app/navigation";
 	import { page } from "$app/state";
 	import { trackVisit } from "$lib/stats";

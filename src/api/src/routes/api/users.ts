@@ -142,7 +142,7 @@ users.delete(
 
 /** Reset the users password. */
 users.post("/reset", rateLimitByIp("reset-password", 5, { failClosed: true }), async (c) => {
-  const input = await c.req.json();
+  const input = await c.req.json<Record<string, unknown>>();
   // Only requesting a reset sends mail; completing one needs the mailed token.
   if (!(input?.resetToken && input?.newPassword)) {
     await requireTurnstile(c, input?.turnstileToken, "reset");

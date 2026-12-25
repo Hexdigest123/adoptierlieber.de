@@ -121,9 +121,9 @@
 													src={review.has_avatar ? `/api/reviews/${review.id}/avatar` : null}
 													size="sm"
 												/>
-												<span class="min-w-0 truncate text-sm font-bold text-sand-950"
-													>{review.name}</span
-												>
+												<span class="min-w-0 truncate text-sm font-bold text-sand-950">
+													{review.name}
+												</span>
 											</div>
 										</figcaption>
 									</figure>

@@ -68,8 +68,10 @@
 							href={websiteHref}
 							class="font-medium text-coral-700 underline underline-offset-2"
 							target="_blank"
-							rel="external noopener noreferrer">{application.website}</a
+							rel="external noopener noreferrer"
 						>
+							{application.website}
+						</a>
 					{:else if application.website}
 						<span class="break-all">{application.website}</span>
 					{:else}
@@ -123,11 +125,12 @@
 	<div
 		class="sticky bottom-20 z-20 mt-6 flex flex-wrap gap-2 rounded-2xl border border-sand-200 bg-white p-3 shadow-sm lg:bottom-4"
 	>
-		<Button type="button" size="sm" onclick={() => (dialog = "approve")}>{m.admin_approve()}</Button
-		>
-		<Button type="button" variant="danger" size="sm" onclick={() => (dialog = "deny")}
-			>{m.admin_deny()}</Button
-		>
+		<Button type="button" size="sm" onclick={() => (dialog = "approve")}>
+			{m.admin_approve()}
+		</Button>
+		<Button type="button" variant="danger" size="sm" onclick={() => (dialog = "deny")}>
+			{m.admin_deny()}
+		</Button>
 	</div>
 {/if}
 

@@ -1,8 +1,8 @@
 import { redirect } from "@sveltejs/kit";
-import { sequence } from "@sveltejs/kit/hooks";
-import type { Handle, HandleFetch } from "@sveltejs/kit";
-import { dev } from "$app/environment";
-import { env } from "$env/dynamic/public";
+import { sequence, type Handle, type HandleFetch } from "@sveltejs/kit/hooks";
+import { dev } from "$app/env";
+import { BASIC_AUTH_USER, BASIC_AUTH_PASSWORD } from "$app/env/private";
+import { PUBLIC_API_URL } from "$app/env/public";
 import { getTextDirection } from "$lib/paraglide/runtime";
 import { paraglideMiddleware } from "$lib/paraglide/server";
 import { isMfaSetupRequired, MFA_SETUP_PATH } from "$lib/mfa-setup";
@@ -49,7 +49,6 @@ const handleSecurityHeaders: Handle = async ({ event, resolve }) => {
 };
 
 const handleBasicAuth: Handle = async ({ event, resolve }) => {
-	const { BASIC_AUTH_USER, BASIC_AUTH_PASSWORD } = event.platform?.env ?? {};
 	if (BASIC_AUTH_USER && !BASIC_AUTH_PASSWORD) {
 		// Fail closed: a missing password secret must not publish staging.
 		console.error("BASIC_AUTH_USER is set without BASIC_AUTH_PASSWORD; refusing requests");
@@ -104,24 +103,26 @@ const handleBodySize: Handle = async ({ event, resolve }) => {
 	}
 	const path = event.url.pathname;
 	if (path !== "/api" && !path.startsWith("/api/")) {
-		event.request = new Request(request, {
+		const capped = new Request(request, {
 			body: capBody(request.body, MAX_BODY_BYTES),
 			duplex: "half",
 		} as RequestInit);
+		return resolve({ ...event, request: capped });
 	}
 	return resolve(event);
 };
 
 const handleParaglide: Handle = ({ event, resolve }) =>
 	paraglideMiddleware(event.request, ({ request, locale }) => {
-		event.request = request;
-
-		return resolve(event, {
-			transformPageChunk: ({ html }) =>
-				html
-					.replace("%paraglide.lang%", locale)
-					.replace("%paraglide.dir%", getTextDirection(locale)),
-		});
+		return resolve(
+			{ ...event, request },
+			{
+				transformPageChunk: ({ html }) =>
+					html
+						.replace("%paraglide.lang%", locale)
+						.replace("%paraglide.dir%", getTextDirection(locale)),
+			},
+		);
 	});
 
 /** Validate the session cookie against the API and expose the user via locals. */
@@ -180,7 +181,7 @@ const handleSession: Handle = async ({ event, resolve }) => {
 
 function apiOrigin(): string | null {
 	try {
-		return env.PUBLIC_API_URL ? new URL(env.PUBLIC_API_URL).origin : null;
+		return PUBLIC_API_URL ? new URL(PUBLIC_API_URL).origin : null;
 	} catch {
 		return null;
 	}
